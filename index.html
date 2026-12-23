@@ -487,6 +487,20 @@ main.drill{max-width:860px}main.drill.dp{max-width:1240px}.pas .read{max-width:n
 .pband .go+.mini{margin:16px 0 0;display:block}.steps li.dn::before{color:var(--good)}.steps li.dn h3{color:var(--dim)}.steps .tick{margin-top:14px}.steps .tick[aria-pressed=true]{background:var(--good);color:var(--on)}#execM{margin-top:10px;font-weight:600}#execM:empty{display:none}
 @media(max-width:760px){.rvh,.rv{grid-template-columns:minmax(0,1fr)}.rv{padding:18px}.rvb{grid-template-columns:1fr 1fr}.rvb label{grid-column:1/-1}.rvo li,.rvw li{grid-template-columns:minmax(0,1fr)}.rvn .main{width:100%}}
 .rvs .gtab{display:flex;flex-wrap:nowrap;width:auto;border-radius:99px}.rvs .gtab button{white-space:nowrap;flex:auto}
+/* Bản 17: đang làm bài, số lần rời trang. */
+.watchn{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 16px;border-radius:16px;background:var(--soft);font-size:16px}.watchn svg{flex:none;width:22px;height:22px;margin-top:1px;color:var(--act)}
+.lvg ul,.outs ol{list-style:none;margin:0;padding:0}.lvg h2{margin-bottom:8px}
+.lv{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.1fr);gap:6px 28px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.lv small{display:block;color:var(--dim);font-size:15px}.lv i{font-style:normal;font-variant-numeric:tabular-nums}
+.lvn button{all:unset;cursor:pointer;font-weight:600;font-size:18px}.lvn button:hover{text-decoration:underline}.lvn button:focus-visible{outline:3px solid var(--act);outline-offset:3px;border-radius:4px}
+.lvc{display:inline-flex;align-items:center;gap:8px;font-weight:600}.lvc::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dim)}.lv.g .lvc::before{background:var(--good)}.lv.r .lvc::before{background:var(--red);animation:lvp 1.4s infinite}.lv.y .lvc::before{background:var(--label);box-shadow:0 0 0 1px var(--dim)}.lv.r .lvc{color:var(--pen)}
+@keyframes lvp{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.lv.r .lvc::before{animation:none}}
+.lvo b{font:600 26px/1 var(--head)}.lvo.hv b{color:var(--pen)}.nums .bad b{color:var(--pen)}.lvh p+p{margin-top:10px}
+.lvb.r{border-left:5px solid var(--red)}#lvb:empty,#lvs:empty{display:none}
+.outs{margin:18px 0 0;padding:12px 18px;border-radius:16px;background:var(--soft)}.outs summary{cursor:pointer;font-weight:600;padding:4px 0}.outs li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:4px 16px;padding:8px 0;border-top:1px solid var(--line)}.outs li b{font-weight:600}.outs li small{color:var(--dim);font-size:15px}.outs ol{margin-top:8px}
+.pband .mini+.mini{margin-top:16px}
+@media(max-width:760px){.lv{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px}.lvs{text-align:right}.lvc{justify-content:flex-end}.outs li{grid-template-columns:auto minmax(0,1fr)}.outs li small{grid-column:2}}
+.otd small{color:var(--dim)}@media(min-width:761px){.otd small{display:none}}
+.pband p+.mini{margin-top:18px}.lvg .row{padding-bottom:14px}.lvg .row h2{margin:0}.lvg.sheet,.lvh.sheet{padding-block:24px}.lvg ul:first-child .lv:first-child{border-top:0}.lvp small{margin-top:4px}.lvh summary{cursor:pointer}
 
 </style>
 <meta name="description" content="Luyện thi tốt nghiệp THPT môn Tiếng Anh: chuyên đề, từ vựng A1 đến C1, đề thi thử và bài cô giao.">
@@ -501,7 +515,7 @@ main.drill{max-width:860px}main.drill.dp{max-width:1240px}.pas .read{max-width:n
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-window.XEM_TRUOC = {"s": "pKgHD9vVzAnSFVY5RE41Dw==", "i": "1xAQ5WfZpDsEq0gK", "n": 600000, "c": "5Pcrb0apnlTyWad9R+aIFhZpqiEqUDxFfKOxc5J4lzwRZmQPxsIZKRML0NRsR2+k"};
+window.XEM_TRUOC = {"s": "kNfKBGspBLQwX5npFC59PQ==", "i": "P4ZxAxNKlvforUPz", "n": 600000, "c": "8cn3xHAjmWKbzIurxqWssGTGm4gOg0Rcn6cjb6rFDRjypgr1seTs8lzs+t7E0nso"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
