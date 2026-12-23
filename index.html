@@ -469,6 +469,16 @@ main.drill{max-width:860px}main.drill.dp{max-width:1240px}.pas .read{max-width:n
 .ana{margin-block:18px}.ana table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}.ana th{text-align:left;color:var(--dim);font-size:15px;font-weight:600;padding:6px 10px 6px 0}.ana td{padding:10px 10px 10px 0;border-top:1px solid var(--line)}.ana h3{margin-top:22px}.tips{list-style:none;margin:8px 0 0;padding:0}.tips li{padding:14px 0;border-top:1px solid var(--line);display:grid;gap:4px;justify-items:start}.tips .row{gap:8px;margin-top:6px}.tips span{color:var(--dim)}.tips .main{margin-top:8px}
 .q.lit{animation:lit 1.8s}@keyframes lit{0%,60%{background:light-dark(#fbeed5,#3a3020);box-shadow:0 0 0 14px light-dark(#fbeed5,#3a3020);border-radius:8px}}
 @media(max-width:760px){.dp2{grid-template-columns:minmax(0,1fr)}.signs>div,.why li{grid-template-columns:minmax(0,1fr);gap:2px}.ana th:last-child,.ana td:last-child{display:none}}
+/* Bản 15: lộ trình tới ngày thi, mục tiêu điểm, chia nhóm kèm. */
+.who .cal button{background:#ffffff1f;border:0;color:#fff;box-shadow:none;white-space:nowrap}.who .cal button:hover{background:#ffffff38}.wkb{margin-top:16px}
+.legs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;position:relative}.legs li{position:relative;padding:44px 24px 0 0}.legs li::before{content:"";position:absolute;left:0;right:0;top:12px;height:4px;background:var(--line)}.legs li:last-child::before{border-radius:4px}.legs li::after{content:"";position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:4px solid var(--line);box-sizing:border-box}.legs .on::after{background:#c03a22;border-color:light-dark(#f0cf9f,#7a4a30)}.legs small{color:var(--dim);font-size:15px;font-variant-numeric:tabular-nums}.legs h2{margin:2px 0 6px}.legs p{color:var(--dim);max-width:34ch}.legs b{display:block;margin-top:8px}
+.soon{list-style:none;margin:14px 0 0;padding:0}.soon li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}.soon b{font:600 20px/1.3 var(--head)}.soon span::first-letter{text-transform:uppercase}.soon small{display:block;color:var(--dim);font-size:15px;margin-top:3px}
+.aim>p{margin-top:12px}.aim table{width:100%;border-collapse:collapse;margin:14px 0 4px;font-variant-numeric:tabular-nums}.aim th{text-align:left;color:var(--dim);font-size:15px;padding:6px 10px 6px 0}.aim td{padding:11px 10px 11px 0;border-top:1px solid var(--line)}.aim .main{margin-top:12px}.aim .pills{display:flex;gap:8px;flex-wrap:wrap}.aim [aria-pressed=true]{background:var(--act);color:var(--on)}.okk{color:var(--good);font-weight:600}
+.sq ul{list-style:none;margin:14px 0 0;padding:0}.sq li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2.4fr) auto;gap:10px 22px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.sq li .row{gap:8px}.sq small{display:block;color:var(--dim);font-size:15px}.cv .whys{margin:0}
+@media(max-width:760px){.legs{grid-template-columns:minmax(0,1fr);gap:0}.legs li{padding:0 0 26px 44px}.legs li::before{left:10px;right:auto;top:4px;bottom:-4px;width:4px;height:auto}.legs li:last-child::before{bottom:20px}.sq li{grid-template-columns:minmax(0,1fr)}.sq li>button{justify-self:start}.who .cal{flex-wrap:wrap}.soon li{grid-template-columns:58px minmax(0,1fr)}}
+@media(min-width:901px){.who .in:has(.hello){grid-template-columns:minmax(0,1fr) auto}.who .in .hello{grid-column:1}.who .cal p{flex:none}}
+@media(min-width:901px) and (max-width:1200px){.who .cal{gap:18px}.who .cal label{width:132px}}
+.cv .card{align-content:start}.cv .line{padding-block:9px}
 
 </style>
 <meta name="description" content="Luyện thi tốt nghiệp THPT môn Tiếng Anh: chuyên đề, từ vựng A1 đến C1, đề thi thử và bài cô giao.">
@@ -483,7 +493,7 @@ main.drill{max-width:860px}main.drill.dp{max-width:1240px}.pas .read{max-width:n
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-window.XEM_TRUOC = {"s": "r1av2G6z94RFXYJcuLgnOw==", "i": "ECeZkD13XItKjLe0", "n": 600000, "c": "L3VspJpz9gfasbZBPi9lCmvLm8/iV1rPo9uc3mYlRirWqOkJs3XkFrejTqWzmXG3"};
+window.XEM_TRUOC = {"s": "4i3Xe7oJdhkWZVXQlmj4Mg==", "i": "QadffYcgNjm3LTKb", "n": 600000, "c": "7AQ6YeGFCuMuyzir+PX+N6IoPVI7xsTi72Kat3yEdSgY+7N369laNhG8HBoj4xbY"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
