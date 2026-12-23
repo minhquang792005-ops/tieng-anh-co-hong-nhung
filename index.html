@@ -444,6 +444,21 @@ main.drill{max-width:860px}main.drill.dp{max-width:1240px}.pas .read{max-width:n
 .hcard{margin-top:clamp(40px,5vw,72px)}.hcard p:not(.row){max-width:32ch}.slo{text-wrap:balance}.vb .ear{width:44px;min-width:0;min-height:44px;padding:0;border:0;background:none;box-shadow:none;display:inline-grid;place-items:center;color:var(--act)}.vb .ear:hover:not(:disabled){background:var(--soft)}.pband p{text-wrap:balance}
 @media(max-width:760px){.vb{table-layout:fixed}.vb th:first-child{width:42%}.vb td:first-child{width:auto}.vb td{overflow-wrap:anywhere}.vb .ear{margin:0 2px 0 -6px}.slo{font-size:17px}}
 @media(min-width:761px){.pband p{max-width:29ch}}
+/* Bản 13: tranh London Eye và Stonehenge, thẻ chủ đề có hình, đua 60 giây, cụm từ, bảng câu theo phần. */
+.wheel{animation:turn 160s linear infinite}@media(max-width:760px),(prefers-reduced-motion:reduce){.wheel{animation:none}}.fw{animation:fw 5.5s cubic-bezier(.1,.7,.3,1) infinite}.fw1{animation-delay:-2s}.fw2{animation-delay:-3.7s}@keyframes fw{0%{transform:scale(.05);opacity:0}8%{opacity:1}45%{transform:scale(1);opacity:1}75%,100%{transform:scale(1.06) translateY(6px);opacity:0}}@media(prefers-reduced-motion:reduce){.fw{animation:none}}.rcard .wheel,.rcard .fw{animation:none}
+.theme:nth-child(n){padding:0 0 18px;overflow:hidden;grid-template-rows:auto;row-gap:4px}.theme .tpic{grid-column:1/-1;grid-row:1;width:100%;height:132px;display:block;margin-bottom:10px;transition:transform .5s cubic-bezier(.2,.7,.3,1)}.theme:hover .tpic{transform:scale(1.045)}.theme>b{grid-row:2;padding-left:20px}.theme>small{grid-row:2;padding-right:20px}.theme .hand:nth-child(n){grid-row:3;padding-inline:20px}.theme .boxes{grid-row:4;grid-column:1/-1;margin:6px 20px 0}
+.pband .uh{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.rcard{margin-block:8px 0}
+.race{display:grid;gap:22px;max-width:680px;padding-top:26px}.rtop{display:flex;align-items:center;justify-content:center;gap:clamp(24px,7vw,64px);text-align:center}.bigclock{width:clamp(120px,24vw,170px);filter:drop-shadow(0 10px 18px #12303f40)}.rtop b{font:600 46px/1 var(--head);font-variant-numeric:tabular-nums;display:block;min-width:1.300em;margin-top:6px}#rcQ{text-align:center;padding:38px 22px;min-height:190px;display:grid;align-content:center;gap:12px}.rw{font:600 clamp(32px,6vw,46px)/1.150 var(--head);overflow-wrap:anywhere}.rv{font-size:21px;color:var(--dim)}.rbtn{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rbtn button{min-height:64px;font-size:19px}.mid1{text-align:center}
+#rcQ.hy{animation:hy .35s}#rcQ.hn{animation:hn .35s}@keyframes hy{0%{background:light-dark(#d3ebdc,#1f4d3b);transform:scale(1.015)}}@keyframes hn{0%{background:light-dark(#f7d9d1,#5a2a24)}25%{transform:translateX(-7px)}60%{transform:translateX(6px)}}
+.phr{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}.phr li{display:flex;gap:4px;align-items:center;border-top:1px solid var(--line);padding:7px 0;min-width:0}.phr li>span{min-width:0}.phr b{font:600 18px/1.300 var(--head);display:block}.phr em{font-style:normal;color:var(--red)}.phr small{color:var(--dim);font-size:15px}.phr .ear{width:44px;min-width:44px;min-height:44px;padding:0;border:0;background:none;box-shadow:none;display:grid;place-items:center;color:var(--act)}.phr .ear:hover:not(:disabled){background:var(--soft)}.phr .ear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}#hbb>.sheet+.sheet{margin-top:18px}
+.qmh{font-size:16px;margin:4px 0 -6px}.qmh small{color:var(--dim);font-weight:400}.onlybad .q.fine,.onlybad .duo:not(:has(.q:not(.fine))){display:none}#rpT{font-size:16px;line-height:1.550}
+.hcard .row button:nth-child(n){margin:0}.hcard>div:has(button:nth-child(3)){max-width:520px}
+@media(max-width:900px){.phr{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.phr{grid-template-columns:minmax(0,1fr)}.theme .tpic{height:112px}#hbb>.sheet:not(:only-child){padding:20px 18px}}
+.rcard::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,light-dark(#12384cf0,#06142af0),light-dark(#12384cb8,#06142ab8) 30%,transparent 52%)}.rcard>div{z-index:1}
+@media(min-width:1000px){.themes{grid-template-columns:repeat(4,minmax(0,1fr))}.theme .tpic{height:150px}.theme>b{grid-column:1/-1;padding-right:20px}.theme>small{grid-row:5;grid-column:1/-1;padding:4px 20px 0}}
+@media(max-width:760px){.rcard::after{display:none}}
+.hbh .gtab{grid-template-columns:repeat(3,minmax(0,1fr));flex-basis:440px}
+@media(max-width:560px){.hbh .gtab{flex-basis:100%}.hbh .gtab button{padding-inline:4px;font-size:15px}}
 
 </style>
 <meta name="description" content="Luyện thi tốt nghiệp THPT môn Tiếng Anh: chuyên đề, từ vựng A1 đến C1, đề thi thử và bài cô giao.">
@@ -458,7 +473,7 @@ main.drill{max-width:860px}main.drill.dp{max-width:1240px}.pas .read{max-width:n
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-window.XEM_TRUOC = {"s": "BLlWoib6oTwnVK7S1f9c0g==", "i": "3FzyMKKA7R57FPlU", "n": 600000, "c": "B1ZECKpzI05oXa3pH/LwzLENrY4sRFkXjtDbRSU5hdgf/AKAbq1XXszT9Df8iJQF"};
+window.XEM_TRUOC = {"s": "mJJhNnXa8v9R2QDnlxVv/Q==", "i": "FxD1hKkbLj/lWFS4", "n": 600000, "c": "KoJpCreouS8wGYABGlW/Cy6yD1cASF6P8lT9DLYVvRe5/4Zm/CcbgZF2KxC0amhA"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
