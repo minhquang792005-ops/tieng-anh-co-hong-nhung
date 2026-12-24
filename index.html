@@ -610,6 +610,17 @@ dialog.bqr{text-align:center;width:min(560px,94vw)}.bqr .qr{width:min(400px,72vw
 .hard ol{margin:0;padding:0;list-style:none}.hard li{padding:14px 0;border-top:1px solid var(--line)}.hard li p{margin:0}.hard li p+p{margin-top:6px}.hard li b{font-weight:600}
 .hard summary::after{content:"";margin-left:auto;width:9px;height:9px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.hard[open] summary::after{transform:rotate(-135deg)}
 @media(min-width:1000px){.pas:has(.hard){display:flex;flex-direction:column;max-height:calc((100vh - 120px)/var(--zoom,1));overflow:auto;overscroll-behavior:contain}.pas:has(.hard) .hard{order:-1;margin:0 0 14px;flex:none}.pas:has(.hard) .read{max-height:none;overflow:visible;flex:none}}
+.duo .hard{margin-top:0}.prt+.duo .pas:has(.hard){margin-top:14px}
+.lex{margin:16px 0}.lex ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 24px}.lex li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.lex li div{flex:1;min-width:0;display:grid}.lex li em{font-style:normal}.lex .row{padding:14px 0 16px;margin:0}
+.lex .ear{width:44px;min-width:44px;min-height:44px;padding:0;border:0;background:none;box-shadow:none;display:grid;place-items:center;color:var(--act)}.lex .ear:hover:not(:disabled){background:var(--soft)}.lex .ear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.how1{margin:12px 0 4px;padding:12px 16px;border-radius:12px;background:var(--soft);font-size:16px;line-height:1.55}.how1 b{margin-right:6px}
+button.chip{border:0;box-shadow:none;cursor:pointer;min-height:40px;width:auto;font:inherit;font-size:15px;font-weight:600;padding:6px 14px}button.chip.y:hover{filter:brightness(.96)}
+.rsk{margin-top:clamp(36px,5vw,56px)}.rsk li small{max-width:52ch;line-height:1.5}
+.read.txt>p{margin:0;max-width:none}.read.txt>p+p{margin-top:.75em}
+@media(min-width:1000px){.how1.up{display:none}}@media(max-width:999px){.how1.by{display:none}.how1.up{margin:0 0 14px}}
+.filew{display:inline-flex;margin:0;position:relative}.filew input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.filew span{display:inline-flex;align-items:center;min-height:46px;padding:8px 20px;border-radius:999px;border:1px solid var(--line);font-weight:600;background:var(--card)}.filew input:focus-visible+span{outline:3px solid var(--act);outline-offset:2px}.filew:hover span{background:var(--soft)}
+.miss.past{grid-template-columns:minmax(0,1fr) 28% 56px 104px}@media(max-width:560px){.miss.past{grid-template-columns:minmax(0,1fr) 50px 98px}.miss.past>.bar,.miss.past>:nth-child(2){display:none}}
+.rsk.fold ul{box-shadow:none;margin-top:8px}.rsk.fold li{padding-inline:0}.rsk{margin-top:0}
 
 </style>
 <meta name="description" content="Luyện thi tốt nghiệp THPT môn Tiếng Anh: chuyên đề, từ vựng A1 đến C1, đề thi thử và bài cô giao.">
@@ -624,7 +635,7 @@ dialog.bqr{text-align:center;width:min(560px,94vw)}.bqr .qr{width:min(400px,72vw
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-window.XEM_TRUOC = {"s": "JE1Tyxxp/W/0X+iAIRA6Pg==", "i": "0W6aewZTMwCDX7gT", "n": 600000, "c": "Jtp+YmFxbkZM5Of7b/nn1PCcmMG16aAPjKNooeXLx9RIyT72dZdqErLTjREKBFht"};
+window.XEM_TRUOC = {"s": "mnmhtxr+1zydcjn5eD7dqA==", "i": "pGGEwG8S2pRw6g6C", "n": 600000, "c": "AQwHO+scz5HxOBdmTCevwrmvrXX98SLcRBLhixfZxRDFDqozf+Yv6rx3p7OsSp32"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
