@@ -670,6 +670,10 @@ button.tm:hover:where(.hov *){text-decoration-style:solid}
 /* Máy tính bảng dựng đứng và điện thoại to nằm ngang */
 @media(min-width:561px) and (max-width:760px){.grade{grid-template-columns:minmax(150px,auto) minmax(0,1fr)}}
 @media(min-width:761px) and (max-width:1000px){.gv .in{flex-wrap:wrap;row-gap:6px}.gv .brand{display:block;margin-right:auto}.gv .tabs{order:9;flex:1 0 100%;margin:0;justify-content:flex-start;gap:6px}.gv .tabs button{padding-inline:14px}.gv .tabs span{font-size:15px}}
+/* ---------- Bản 52: chấm nhanh, tải bài khi mạng yếu ---------- */
+#tai{margin-top:14px;font-size:15px;line-height:1.55}
+.phe,.mdi,.nhr .row{display:flex;flex-wrap:wrap;gap:6px}.phe{margin-top:10px}.phe .mini,.nhr .mini{min-height:38px;height:auto;padding:7px 13px;font-weight:500;text-align:left;line-height:1.35;white-space:normal}.mdi{margin-top:8px}.mdi .mini{min-width:52px}
+.nhr{margin-top:10px;display:grid;gap:8px}.nhr small{color:var(--dim);font-size:14.5px}.q>[data-do=nhan]{margin-top:12px}
 
 </style>
 <script>
@@ -714,7 +718,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "Rw6F+QgTbucRuteyZLoFIQ==", "i": "KsBAnXLMaSKa3T6d", "n": 600000, "c": "Cp1dDQYDFL5SYTC9lirUB2v0OWT/FeapIaXYjlSuq0PzLeutzLmkEjitMi23GOIQ"};
+window.XEM_TRUOC = {"s": "0pADcmvr2eksNGE/K/8qKQ==", "i": "rx59jC+4pjJ+RmMv", "n": 600000, "c": "aL3rEuj7LwtQMArl/RcDLa6q9pDCq1RKbUxAXmagXrDG7A5+5d6vXoW12IWd8fhd"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
@@ -867,9 +871,26 @@ async function call(name, ...args) {
     throw new Error(/MAY_BAN/.test(m) ? 'Hệ thống đang bận, thử lại sau ít phút.' : m);
   }
 }
+// Nội dung (đã mã hóa) tải sẵn từ lúc em còn đang gõ mật khẩu, nên bấm Vào học là mở được luôn cả khi mạng yếu.
+const nen = 'DecompressionStream' in window;
+let tai = null, phan = 0, cho = false;
+const tien = () => {
+  if (!cho || gone) return;
+  let o = $('#tai'); if (!o) { o = document.createElement('p'); o.id = 'tai'; o.setAttribute('role', 'status'); const f = $('.gbox form'); if (f) f.after(o); else ($('#app main') || app).append(o); }
+  o.textContent = phan < 1 ? `Đang tải bài học, xong ${Math.round(phan * 100)}%. Lần đầu mới lâu thế này, các lần sau mở nhanh hơn.` : 'Đang mở...';
+};
+const lay = () => tai = tai || (async () => {
+  const r = await fetch(nen ? 'noi-dung-nen.bin' : 'noi-dung.bin'); if (!r.ok) throw new Error();
+  const n = +r.headers.get('content-length') || 0; if (!r.body || !n) return new Uint8Array(await r.arrayBuffer());
+  const l = [], doc = r.body.getReader(); let i = 0;
+  for (;;) { const x = await doc.read(); if (x.done) break; l.push(x.value); i += x.value.length; phan = Math.min(.99, i / n); tien(); }
+  const d = new Uint8Array(i); i = 0; for (const x of l) { d.set(x, i); i += x.length; } phan = 1; tien(); return d;
+})().catch(() => { tai = null; phan = 0; throw new Error('Chưa tải được bài học. Em kiểm tra mạng rồi thử lại nhé.'); });
 async function open_(k, more) {
-  const nen = 'DecompressionStream' in window, r = await fetch(nen ? 'noi-dung-nen.bin' : 'noi-dung.bin'); if (!r.ok) throw new Error('Chưa tải được nội dung. Em kiểm tra mạng rồi thử lại nhé.');
-  const d = new Uint8Array(await r.arrayBuffer()), key = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
+  // Mở trong chớp mắt thì không cần báo, chờ quá nửa giây mới hiện dòng tiến độ.
+  const h = setTimeout(() => { cho = true; tien(); }, 500);
+  let d; try { d = await lay(); } finally { clearTimeout(h); cho = false; const o = $('#tai'); if (o) o.remove(); }
+  const key = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
   let t; try { t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, key, d.slice(12)); } catch (e) { const x = new Error('Chìa khóa trên máy chủ không khớp với trang. Em báo cô giúp nhé.'); x.key = 1; throw x; }
   if (nen) t = await new Response(new Blob([t]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   gone = true; set('k', k); window.MO = more || {};
@@ -899,7 +920,11 @@ document.addEventListener('click', e => { const b = !gone && e.target.closest('[
 
 const k = get('k'), ses = get('ses');
 if (k && (!URL_ || ses)) open_(k).catch(e => { if (e.key) set('k', null); draw(); toast(e.key ? 'Em đăng nhập lại giúp cô nhé.' : e.message); });
-else draw();
+else {
+  draw();
+  // Chỉ tải sẵn khi có người bắt đầu gõ vào ô đăng nhập. Tệp vẫn khóa, chưa được duyệt thì không có chìa mở.
+  document.addEventListener('input', e => { if (!tai && !gone && e.target.closest('#hsF,#loginF,#preF') && !(navigator.connection && navigator.connection.saveData)) lay().catch(() => {}); });
+}
 try { const n = sessionStorage.getItem('btta-note'); if (n) { sessionStorage.removeItem('btta-note'); toast(n); } } catch (e) {}
 }
 }
