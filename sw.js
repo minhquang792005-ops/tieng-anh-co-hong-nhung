@@ -1,6 +1,6 @@
 // Có mạng thì lấy bản mới nhất. Mạng yếu quá vài giây hoặc mất mạng thì mở bản đã lưu, bản mới dùng cho lần sau.
 const KHO = 'trang-v1', PHONG = 'phong-chu-v1';
-const PAGE = ['./', 'may-chu.js', 'manifest.webmanifest', 'icon-192.png'];
+const PAGE = ['./', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(KHO).then(c => c.addAll(PAGE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => ![KHO, PHONG].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 const cat = (kho, q, r) => { const c = r.clone(); return caches.open(kho).then(k => k.put(q, c)).catch(() => {}); };
@@ -19,7 +19,8 @@ async function trang(e, q) {
 }
 self.addEventListener('fetch', e => {
   const q = e.request, u = new URL(q.url);
-  if (q.method !== 'GET') return;
-  if (/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) e.respondWith(caches.match(q).then(h => h || lanDau(e, PHONG, q)));
+  if (q.method !== 'GET' || q.headers.has('range')) return;
+  // Phông chữ đổi thì đổi tên tệp, nên đã có bản lưu là dùng luôn.
+  if (u.origin === location.origin && /woff2$/.test(u.pathname)) e.respondWith(caches.match(q).then(h => h || lanDau(e, PHONG, q)));
   else if (u.origin === location.origin) e.respondWith(trang(e, q));
 });

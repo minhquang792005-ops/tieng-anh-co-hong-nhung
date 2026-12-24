@@ -5,8 +5,15 @@
 <title>Tiếng Anh cô Hồng Nhung</title>
 <meta name="claude:search" content="Trang luyện thi tốt nghiệp THPT môn Tiếng Anh: 20 chuyên đề chia ba mức độ khó có bài học và giải thích, 480 từ vựng chia cấp A1 đến C1 với ôn tập ngắt quãng, đề đúng cấu trúc 40 câu 50 phút, sổ lỗi sai, theo dõi tiến bộ và bài cô giao. Giáo viên soạn bài, lấy câu từ kho, xem kết quả và chấm tự luận. Giao diện kiểu áp phích du lịch Anh cổ điển với hoàng hôn trên sông Thames; English exam practice, vocabulary, quiz, homework app.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap&subset=vietnamese">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="lf-vi-1.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="lf-1.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="nr-vi-1.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="nr-1.woff2">
 <style>
+@font-face{font-family:'Libre Franklin';font-style:normal;font-weight:400 700;font-display:swap;src:url(lf-vi-1.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Libre Franklin';font-style:normal;font-weight:400 700;font-display:swap;src:url(lf-1.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:500 600;font-display:swap;src:url(nr-vi-1.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:500 600;font-display:swap;src:url(nr-1.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#0f1730);--ink:light-dark(#141b33,#eaeefb);--dim:light-dark(#525b78,#a5aecb);
 --line:light-dark(#d5dbea,#2c3964);--grid:light-dark(#ecebf8,#1e1e3d);--soft:light-dark(#f1f4fb,#18234a);
@@ -224,8 +231,8 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bot
 /* ---------- Phong cách áp phích du lịch Anh ---------- */
 :root{--bg:light-dark(#fff,#0a1828);--ink:light-dark(#12303f,#e8f0ef);--dim:light-dark(#546a74,#9fb4ba);--line:light-dark(#d5dfe0,#26425a);--grid:transparent;--soft:light-dark(#eff4f3,#12273b);
 --cover:#1b4b63;--cover2:#12303f;--label:#f0cf9f;--pen:light-dark(#b93720,#ff9477);--act:light-dark(#1b4b63,#a5d3d8);--on:light-dark(#fff,#0a1828);--good:light-dark(#23704e,#79d3a5);--red:#c03a22;
---head:Newsreader,Georgia,'Times New Roman',serif;--hand:Newsreader,Georgia,serif;--g0:#1b4b63;--g1:#1b4b63;--g2:#1b4b63;--g3:#1b4b63;--c0:#276b7b;--c1:#4a7548;--c2:#2d6150;--c3:#6a5a7e;--c4:#446682}
-body{font:16px/1.6 'Libre Franklin','Segoe UI',system-ui,sans-serif}
+--head:Newsreader,nrt,Georgia,'Times New Roman',serif;--hand:Newsreader,nrt,Georgia,serif;--g0:#1b4b63;--g1:#1b4b63;--g2:#1b4b63;--g3:#1b4b63;--c0:#276b7b;--c1:#4a7548;--c2:#2d6150;--c3:#6a5a7e;--c4:#446682}
+body{font:16px/1.6 'Libre Franklin',lft,'Segoe UI',system-ui,sans-serif}
 h1,h2,h3,.brand{font-family:var(--head);font-weight:600;letter-spacing:-.010em}h1{font-size:clamp(34px,4.600vw,52px);line-height:1.080}h2{font-size:clamp(25px,2.600vw,32px);line-height:1.150}h3{font-size:20px;line-height:1.250}
 .in{max-width:1240px;padding-inline:max(20px,4vw)}main{padding-block:44px 88px}
 button,.btn{border-radius:6px;border-width:1px;font-weight:600;font-size:15px;transition:background-color .15s,border-color .15s,transform .1s}button:active:not(:disabled){transform:scale(.97)}.main:hover:where(.hov *){background:light-dark(#12384b,#c3e4e7)}
@@ -569,7 +576,7 @@ dialog.bqr{text-align:center;width:min(560px,94vw)}.bqr .qr{width:min(400px,72vw
 @media(max-width:560px){.exams{grid-template-columns:1fr 1fr;gap:12px}.exams article:nth-child(n){grid-template-columns:minmax(0,1fr);padding:16px;gap:4px;border-radius:18px}.exams article>div>span{display:none}.exams article>button:nth-child(n){grid-column:1;grid-row:auto;width:100%;margin-top:8px}.exams article>p{font-size:15px}}
 /* ---------- Bản 23: góc cô giáo gọn tay hơn ---------- */
 .sbn{justify-content:space-between;margin-bottom:14px}.dels{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
-.fst h2 small{font:400 16px/1.4 'Libre Franklin','Segoe UI',system-ui,sans-serif;color:var(--dim);margin-left:8px;white-space:nowrap;display:inline}
+.fst h2 small{font:400 16px/1.4 'Libre Franklin',lft,'Segoe UI',system-ui,sans-serif;color:var(--dim);margin-left:8px;white-space:nowrap;display:inline}
 .rvo b,.rvw b{font-size:17px}.rvo span,.rvw span{font-size:16px}
 .rv .note{font-size:16px}
 .bk td button{min-width:44px}
@@ -694,11 +701,36 @@ button.tm:hover:where(.hov *){text-decoration-style:solid}
 /* Đã có chữ A, B, C, D thì không cần thêm ô tròn chọn, máy tính cũng như điện thoại */
 label.op input[type=radio]:not([data-mk]){position:absolute;opacity:0;width:1px;height:1px;margin:0;min-height:0}
 label.op:has(:focus-visible){outline:3px solid var(--act);outline-offset:2px}@supports not selector(:has(a)){label.op input:focus-visible+*{outline:3px solid var(--act);outline-offset:2px}}
+/* Chữ tạm trong lúc phông thật chưa về: chỉnh cho rộng và cao gần bằng phông thật, để lúc đổi phông dòng chữ không nhảy */
+@font-face{font-family:lft;src:local("Arial"),local("ArialMT"),local("Helvetica Neue"),local("Liberation Sans");size-adjust:102.7%;ascent-override:94.1%;descent-override:24%;line-gap-override:0%}
+@font-face{font-family:nrt;src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT"),local("Liberation Serif Bold");size-adjust:101.7%;ascent-override:72.3%;descent-override:26.1%;line-gap-override:0%}
+/* ---------- Bản 55: mạng chập chờn ---------- */
+.mang{position:fixed;z-index:12;bottom:calc(96px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:min(520px,calc(100vw - 24px));margin:0;padding:11px 18px 11px 44px;border-radius:22px;background:#12283a;color:#fff;font-size:15px;font-weight:500;line-height:1.45;border:1px solid #ffffff2e;box-shadow:0 8px 24px #0b1d2c40;animation:mangvao .25s ease-out}
+.mang:not(.trong)::before{content:"";position:absolute;left:17px;top:14px;width:16px;height:16px;border-radius:50%;border:2.5px solid #ffffff4d;border-top-color:#fff;animation:xoay .8s linear infinite}
+.mang.mat{background:#8a3a22}.mang .lk{color:inherit;min-height:0;padding:0 2px;margin-left:4px;pointer-events:auto}.mang .lk:hover:where(.hov *):not(:disabled){color:inherit}
+@keyframes mangvao{from{opacity:0;transform:translate(-50%,8px)}}
+.mang.trong{position:static;border:0;transform:none;width:auto;max-width:none;padding:0;background:none;color:var(--dim);box-shadow:none;animation:none;text-align:center;font-weight:400}.mang.trong.mat{color:var(--pen)}
+/* Đang gửi biểu mẫu: chỉ nút bấm đổi trạng thái, chữ vẫn đọc rõ */
+form.busy{opacity:1}form.busy label,form.busy .ferr{opacity:.6}form.busy button.main{position:relative;color:transparent}
+form.busy button.main::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;border-radius:50%;border:3px solid light-dark(#ffffff59,#0b1d2c40);border-top-color:light-dark(#fff,#0b1d2c);animation:xoay .8s linear infinite}
+@keyframes xoay{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){form.busy button.main::after{animation-duration:2.4s}.mang{animation:none}}
+.nhal{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 0 2px}.nhal p{flex:1 1 240px;margin:0;color:var(--dim);font-size:15px}
+.mog{padding-block:40px}.mog .card{max-width:560px}
+/* Màn chờ lúc mở trang: cùng màu trời với trang chính nên không chớp trắng. Mở nhanh thì chữ chưa kịp hiện đã vào. */
+.mo{min-height:100vh;min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:10px;padding:24px;text-align:center;background:var(--p-riv3);color:#fff}
+.mo b{font:600 26px/1.25 var(--head);animation:hienra .3s .45s both}.mo p{margin:0;max-width:36ch;color:#ffffffd0;animation:hienra .3s .45s both}
+.mo::after{content:"";width:24px;height:24px;margin-top:10px;border-radius:50%;border:3px solid #ffffff45;border-top-color:#fff;animation:xoay .8s linear infinite,hienra .3s .45s both}
+@keyframes hienra{from{opacity:0}}
+/* Thông báo ngắn: chữ trải ngang, không bó thành cột hẹp trên điện thoại */
+#toast{width:max-content;max-width:min(560px,calc(100vw - 32px))}
 
 </style>
 <script>
 /* Trình duyệt cũ (iPhone 7, 8, X và máy Android lâu không cập nhật) không hiểu light-dark() trong CSS: thay bằng màu ban ngày hoặc ban đêm ngay khi mở trang. */
 (function () {
+  // Đặt chế độ ngày hoặc đêm em đã chọn trước khi vẽ, để trang không chớp sáng rồi mới tối.
+  try { var mau = JSON.parse(localStorage.getItem('btta-theme')); if (mau === 'dark' || mau === 'light') document.documentElement.setAttribute('data-theme', mau); } catch (e) {}
   if (window.AbortSignal && !AbortSignal.timeout) AbortSignal.timeout = function (ms) { var c = new AbortController(); setTimeout(function () { c.abort(); }, ms); return c.signal; };
   if (!Object.hasOwn) Object.hasOwn = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
   if (window.CSS && CSS.supports && CSS.supports('color', 'light-dark(#fff,#000)')) return;
@@ -733,10 +765,10 @@ label.op:has(:focus-visible){outline:3px solid var(--act);outline-offset:2px}@su
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#1b4b63">
-<script src="may-chu.js"></script>
+<script>const MAY_CHU = "";</script>
 </head>
 <body>
-<div id="app"><main class="in"><p>Đang mở trang...</p></main></div>
+<div id="app"><main class="mo"><b>Tiếng Anh cô Hồng Nhung</b><p>Đang mở trang...</p></main></div>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>var MAY_MOI = (o => o?.a ?? 1)({});</script>
@@ -747,7 +779,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "dJ/ljarVra6s4DtXxaWc6g==", "i": "EOHnPbUJzyRIoSX/", "n": 600000, "c": "meXO8FmGB/USI2aYHOo/NYxVdGOem80jjGd6bbqThxBhPKl2Ul45D4f/7SxR5vRq"};
+window.XEM_TRUOC = {"s": "lgGPePW9xb7LRqP3eXO+ng==", "i": "twJ/0v9MpzNdpv6Y", "n": 600000, "c": "IcbUc5+ktval12K9l0bBRSwtkyOHm3jbprmbofDnRNIc+djRS6f0la94dMmkBVo4"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
@@ -836,6 +868,74 @@ const TRAIL = lv => {
 <path d="M300 380q120-66 300-60 170 16 300 34 160-16 300 2v24z" fill="url(#tg)"/>${wood(430, 336, 5, 12)}${wood(905, 352, 4, 13)}${wood(1010, 350, 6, 11)}${wood(548, 326, 2, 10)}<g><path d="M716 344v-18l16-13 16 13v18z" fill="var(--p-puff)"/><path d="M711 328l21-18 21 18-3 3-18-14-18 14z" fill="var(--p-red)"/><rect x="728" y="332" width="8" height="12" rx="2" fill="var(--p-pine)"/><rect x="719" y="329" width="6" height="6" rx="1.500" fill="var(--p-lamp)"/><path d="M742 317v-8h5v12z" fill="var(--p-pine)"/></g>${sheep(640, 338)}${sheep(664, 346, -1)}${sheep(690, 340)}${sheep(392, 354)}${sheep(414, 360, -1)}${sheep(820, 356)}
 <path d="M120 296C200 296 250 280 360 262S520 250 600 214s150-30 245-64 160-10 241-72" fill="none" stroke="var(--p-path)" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${st.map(([x, y], i) => `<i class="pt${i === lv ? ' on' : ''}" style="left:${x / 12}%;top:${y / 3.8}%"></i>`).join('')}`;
 };
+/* ---------- Gọi máy chủ khi mạng chập chờn ----------
+   Dùng chung cho trang cửa (cua.js) và ứng dụng (app.js).
+   Lâu chưa thấy trả lời thì gửi thêm một lượt chứ không bỏ lượt trước, lượt nào về trước thì dùng. Mất mạng thì đứng đợi, có mạng là đi tiếp.
+   Mỗi việc có một mã riêng giữ nguyên qua các lượt gửi, nên máy chủ chỉ làm một lần dù nhận được nhiều lần. */
+const CAN_MA = /^(enter|join|s_(password|ask)|t_(save|note|addUsers|resets?))$/;
+const maMoi = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+let viecDo = {};
+// Việc vừa hỏng vì mạng mà bấm lại y hệt thì dùng lại mã cũ: lần trước có thể đã xong, chỉ rơi mất câu trả lời.
+const maViec = k => (viecDo.k === k ? viecDo : viecDo = { k, ma: maMoi() }).ma;
+const LOI_TAM = /MAY_BAN|too many|simultaneous|timed? ?out|server error|unavailable|try again|Service [\w ]+ failed/i;
+const NOI_MANG = {
+  doi: 'Đang nối với máy chủ...', cham: 'Mạng đang chậm, trang vẫn đang nối.', mat: 'Máy đang mất mạng. Bật Wi-Fi hoặc 4G lên là trang tự làm tiếp.',
+  dong: 'Đang đông người vào cùng lúc, trang đang xếp hàng.', rot: n => `Mạng chập chờn, đang thử lại lần ${n}.`
+};
+const loiMang = m => Object.assign(new Error(m), { mang: 1 });
+// Hỏng hẳn rồi thì xem hỏng ở đâu: hỏi thử chính trang web này, thấy trả lời tức là mạng của máy vẫn tốt.
+async function hongODau() {
+  if (navigator.onLine === false) return 'Máy đang mất mạng. Bật Wi-Fi hoặc 4G rồi bấm lại nhé.';
+  try { const c = new AbortController(), h = setTimeout(() => c.abort(), 5000), r = await fetch('manifest.webmanifest?' + Date.now(), { method: 'HEAD', cache: 'no-store', signal: c.signal }); clearTimeout(h); if (r.status) return 'Mạng của máy vẫn vào được, nhưng máy chủ của lớp chưa trả lời. Đợi vài phút rồi bấm lại nhé.'; } catch (e) {}
+  return 'Mạng đang quá yếu nên chưa nối được. Thử đổi giữa Wi-Fi và 4G rồi bấm lại nhé.';
+}
+/* o.han: nối không được thì sau bấy nhiêu ms là thôi (lúc mất mạng hẳn và lúc máy chủ đông thì được đợi lâu hơn).
+   o.bao(kiểu, lần): đang vướng gì. o.dung: hàm nhận nút dừng. */
+function goiMay(url, name, args, o = {}) {
+  const k = CAN_MA.test(name) ? name + JSON.stringify(args) : '', body = JSON.stringify(k ? { name, args, ma: maViec(k) } : { name, args }), bao = o.bao || (() => {}), han = o.han || 60000;
+  return new Promise((ok, no) => {
+    const bo = new AbortController(), t0 = Date.now(), nhip = [8000, 12000, 20000, 30000];
+    let xong = false, lan = 0, hong = 0, dong = 0, hen = 0, mat = 0, matTu = 0, doi = setTimeout(() => { bao('doi'); doi = setTimeout(() => bao('cham'), 4000); }, 1200);
+    const het = (f, x) => { if (xong) return; xong = true; clearTimeout(hen); clearTimeout(doi); clearInterval(canh); removeEventListener('online', ngay); bao(''); setTimeout(() => bo.abort(), 0); f(x); };
+    const bao1 = (a, n) => { clearTimeout(doi); bao(a, n); };
+    // Quá hạn thì thôi. Thời gian mất mạng hẳn không tính, nhưng cũng chỉ đợi tối đa mười phút.
+    const canh = setInterval(async () => {
+      if (navigator.onLine === false) { matTu = matTu || Date.now(); if (Date.now() - matTu < 6e5 && !o.voi) return; } else if (matTu) { mat += Date.now() - matTu; matTu = 0; }
+      if (Date.now() - t0 - mat < (dong && !o.voi ? Math.max(han, 180000) : han)) return;
+      clearInterval(canh); const m = dong ? 'Hệ thống đang bận, thử lại sau ít phút.' : await hongODau(); het(no, loiMang(m));
+    }, 500);
+    const sau = ms => { clearTimeout(hen); hen = setTimeout(gui, ms); };
+    const ngay = () => { matTu && (mat += Date.now() - matTu); matTu = 0; hong = 0; sau(150); };
+    addEventListener('online', ngay);
+    if (o.dung) o.dung(() => het(no, Object.assign(loiMang(''), { thoi: 1 })));
+    async function gui() {
+      if (xong) return;
+      if (navigator.onLine === false) { bao1('mat'); if (o.voi) return het(no, loiMang('Máy đang mất mạng.')); return sau(4000); }
+      const n = lan++; hen = setTimeout(() => { bao1('cham'); gui(); }, nhip[Math.min(n, 3)]);
+      let r, d;
+      try { r = await fetch(url, { method: 'POST', body, keepalive: !!o.keep, signal: bo.signal }); d = await r.json(); if (!d || typeof d !== 'object') throw 0; }
+      catch (e) { if (xong) return; hong++; if (hong > 1 && navigator.onLine !== false) bao1('rot', hong + 1); return sau(Math.min(9000, 400 * 1.8 ** hong) * (.8 + Math.random() * .4)); }
+      if (xong) return;
+      if (!d.e) { if (viecDo.k === k) viecDo = {}; return het(ok, d.r); }
+      const m = String(d.e).replace(/^(Uncaught )?((Error|Exception): )+/, '');
+      if (LOI_TAM.test(m)) { dong++; if (dong > 1) bao1('dong'); return sau(600 + Math.random() * Math.min(15000, 1500 * 1.6 ** dong)); }
+      if (viecDo.k === k) viecDo = {}; het(no, new Error(m));
+    }
+    gui();
+  });
+}
+/* Dòng báo tình trạng mạng: đang gửi biểu mẫu thì nằm ngay dưới nút vừa bấm, lúc khác thì là một thẻ nhỏ ở đầu trang. */
+let dongMang = null;
+function baoMang(kieu, n, dung, chu) {
+  if (!kieu) { if (dongMang) dongMang.remove(); dongMang = null; return; }
+  const t = kieu === 'doi' && chu ? chu : typeof NOI_MANG[kieu] === 'function' ? NOI_MANG[kieu](n) : NOI_MANG[kieu], f = document.querySelector('form.busy button.main'), hop = document.querySelector('dialog[open]');
+  if (!dongMang || !dongMang.isConnected) { dongMang = document.createElement('p'); dongMang.setAttribute('role', 'status'); }
+  dongMang.className = 'mang' + (f ? ' trong' : '') + (kieu === 'mat' ? ' mat' : ''); if (f) f.after(dongMang); else if (dongMang.parentNode !== (hop || document.body)) (hop || document.body).append(dongMang);
+  dongMang.textContent = t; if (dung && kieu !== 'doi') { const b = document.createElement('button'); b.type = 'button'; b.className = 'lk'; b.textContent = 'Dừng lại'; b.onclick = dung; dongMang.append(' ', b); }
+}
+// Vé của cô nằm trong thẻ trình duyệt đang mở: tải lại trang không phải đăng nhập lại, đóng thẻ là hết.
+const veCo = t => { try { t ? sessionStorage.setItem('btta-gv', t) : sessionStorage.removeItem('btta-gv'); } catch (e) {} };
+const veCu = () => { try { return sessionStorage.getItem('btta-gv') || ''; } catch (e) { return ''; } };
 // Máy cảm ứng giữ trạng thái rê chuột ở chỗ vừa chạm, làm một đáp án trông như đã chọn sẵn: chỉ bật hiệu ứng rê chuột khi có chuột thật.
 if (window.matchMedia && matchMedia('(hover: hover)').matches) document.documentElement.classList.add('hov');
 /* Máy chủ của lớp. MAY_CHU trong may-chu.js là đường dẫn cố định. Khi còn trống (cô vừa cài xong, đang dùng thử) thì lấy mã lớp
@@ -863,10 +963,13 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('focusout', e => { const i = e.target; if (/^(nU|hsU|qU)$/.test(i.id)) i.value = asciiName(i.value); else if (i.id === 'nK') i.value = klassOf(i.value); });
 function formErr(f, msg) { let m = f.querySelector('.ferr'); if (!m) { m = document.createElement('p'); m.className = 'ferr pen'; m.setAttribute('role', 'alert'); f.querySelector('button.main').before(m); } m.textContent = msg; m.scrollIntoView({ block: 'nearest' }); }
+// Nhớ tên đăng nhập trên máy này để lần sau chỉ gõ mật khẩu. Bấm Đăng xuất thì xóa, nên máy dùng chung không để lại tên ai.
+const nhoTen = u => { try { localStorage.setItem('btta-ten', JSON.stringify(asciiName(String(u)))); } catch (e) {} };
+const tenCu = () => { try { return JSON.parse(localStorage.getItem('btta-ten')) || ''; } catch (e) { return ''; } };
 const FORMS = {
   quen: () => `<h1>Quên mật khẩu</h1><p>Em điền tên đăng nhập, cô sẽ thấy tên em trong danh sách cần đặt lại. Cô đặt xong thì đưa mật khẩu mới cho em.</p><form id="qmF" class="gap">${field('qU', 'Tên đăng nhập', 'autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required')}<button class="main">Nhờ cô đặt lại</button></form><p class="dim sm">Quên cả tên đăng nhập thì em hỏi cô, cô xem được trong danh sách lớp.</p><p><button class="lk" data-do="role" data-r="hs">Về trang đăng nhập</button></p>`,
   quen2: () => `<h1>Đã báo cho cô</h1><p>Nếu tên đăng nhập đúng, cô sẽ thấy lời nhờ của em khi mở trang. Em gặp cô để lấy mật khẩu mới nhé.</p><button class="main" data-do="role" data-r="hs">Về trang đăng nhập</button>`,
-  hs: () => `<h1>Đăng nhập</h1><form id="hsF" class="gap">${field('hsU', 'Tên đăng nhập', 'autocomplete="username" autocapitalize="none" spellcheck="false" required')}${field('hsP', 'Mật khẩu', 'type="password" autocomplete="current-password" required')}${SEEPW}<button class="main">Vào học</button></form><p>Chưa có tài khoản? <button class="lk" data-do="role" data-r="new">Đăng ký</button></p><p><button class="lk" data-do="role" data-r="quen">Quên mật khẩu</button></p>`,
+  hs: () => `<h1>Đăng nhập</h1><form id="hsF" class="gap">${field('hsU', 'Tên đăng nhập', `autocomplete="username" autocapitalize="none" spellcheck="false" required value="${esc(tenCu())}"`)}${field('hsP', 'Mật khẩu', 'type="password" autocomplete="current-password" required')}${SEEPW}<button class="main">Vào học</button></form><p>Chưa có tài khoản? <button class="lk" data-do="role" data-r="new">Đăng ký</button></p><p><button class="lk" data-do="role" data-r="quen">Quên mật khẩu</button></p>`,
   new: () => `<h1>Đăng ký học</h1><p class="dim">Gửi xong, em đợi cô duyệt rồi mới vào học được.</p><form id="newF" class="gap">${field('nN', 'Họ và tên', 'autocomplete="name" maxlength="60" required')}${field('nK', 'Lớp', 'maxlength="20" placeholder="12A1" required')}${field('nU', 'Tên đăng nhập', 'autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9_]{3,30}" required', 'Trang gợi ý sẵn từ tên và lớp, em sửa được. Nhớ kỹ tên này để đăng nhập.')}${field('nP', 'Mật khẩu', PWN, 'Từ 6 ký tự. Đừng dùng mật khẩu của Facebook hay Gmail.')}${SEEPW}<button class="main">Gửi đăng ký</button></form><p>Đã có tài khoản? <button class="lk" data-do="role" data-r="hs">Đăng nhập</button></p>`,
   sent: name => `<h1>Đã gửi đăng ký</h1><p>Tên đăng nhập của em là <b>${esc(name)}</b>. Cô duyệt xong thì em đăng nhập bằng tên này và mật khẩu vừa đặt.</p><button class="main" data-do="role" data-r="hs">Về trang đăng nhập</button>`,
   gv: () => `<h1>Góc cô giáo</h1><p class="dim">Duyệt học sinh, giao bài, xem điểm và tiến bộ từng em.</p><form id="loginF" class="gap">${field('pw', 'Mật khẩu của cô', 'type="password" autocomplete="current-password" required')}${SEEPW}<button class="main">Đăng nhập</button></form>`
@@ -904,7 +1007,6 @@ const $ = s => document.querySelector(s), app = $('#app'), esc = s => String(s =
 const get = k => { try { return JSON.parse(localStorage.getItem('btta-' + k)); } catch (e) { return null; } };
 const set = (k, v) => { try { v == null ? localStorage.removeItem('btta-' + k) : localStorage.setItem('btta-' + k, JSON.stringify(v)); } catch (e) {} };
 let role = URL_ ? 'hs' : 'pre', sent = '', gone = false, tt = 0;
-{ const t = get('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; }
 const toast = m => { $('#toast').textContent = m; clearTimeout(tt); tt = setTimeout(() => { $('#toast').textContent = ''; }, 6000); };
 FORMS.pre = () => `<h1>Trang chưa mở</h1><p>Cô đã gửi đường dẫn của lớp thì em mở đúng đường dẫn đó nhé. Chưa có thì em đợi cô báo.</p><form id="preF" class="gap">${field('pc', 'Mã xem trước', 'autocomplete="off" autocapitalize="none" spellcheck="false" required', 'Dành cho người chuẩn bị trang. Dán đường dẫn của lớp vào đây cũng được.')}<button class="main">Mở xem trước</button></form>`;
 // Đang mở trang mà bấm một đường dẫn lớp khác thì trình duyệt chỉ đổi phần sau dấu #, phải tải lại.
@@ -912,32 +1014,45 @@ if (typeof MAY_CHU === 'string' && !MAY_CHU.trim()) addEventListener('hashchange
 const draw = () => { if (!window.MAY_CU) app.innerHTML = gateBox(role, sent); };
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
-async function call(name, ...args) {
-  for (let i = 0; ; i++) {
-    let o, net = '';
-    try { o = await (await fetch(URL_, { method: 'POST', body: JSON.stringify({ name, args }), signal: AbortSignal.timeout(40000) })).json(); } catch (e) { net = 'Không kết nối được máy chủ. Em kiểm tra mạng rồi thử lại nhé.'; }
-    if (o && !o.e) return o.r;
-    const m = net || String(o.e).replace(/^(Error: )+/, '');
-    // Gửi đăng ký mà mất mạng giữa chừng thì không tự gửi lại, tránh báo nhầm là trùng tên.
-    if (i < 10 && (/MAY_BAN/.test(m) || (net && name !== 'join'))) { if (i === 1) toast('Đang đông bạn vào cùng lúc, em đợi một chút nhé.'); await new Promise(r => setTimeout(r, 600 + Math.random() * Math.min(12000, 1500 * 1.6 ** i))); continue; }
-    throw new Error(/MAY_BAN/.test(m) ? 'Hệ thống đang bận, thử lại sau ít phút.' : m);
-  }
-}
-// Nội dung (đã mã hóa) tải sẵn từ lúc em còn đang gõ mật khẩu, nên bấm Vào học là mở được luôn cả khi mạng yếu.
-const nen = 'DecompressionStream' in window;
-let tai = null, phan = 0, cho = false;
+async function call(name, ...args) { let dung; return goiMay(URL_, name, args, { han: 75000, dung: f => { dung = f; }, bao: (k, n) => baoMang(k, n, dung) }); }
+/* Nội dung (đã mã hóa) tải sẵn từ lúc em còn đang gõ mật khẩu, nên bấm Vào học là mở được luôn cả khi mạng yếu.
+   Đang tải mà rớt mạng thì tải tiếp từ chỗ đứt, không phải làm lại từ đầu. */
+const nen = 'DecompressionStream' in window, TEP = nen ? 'noi-dung-nen.bin' : 'noi-dung.bin';
+let tai = null, phan = 0, cho = false, dut = '';
 const tien = () => {
   if (!cho || gone) return;
   let o = $('#tai'); if (!o) { o = document.createElement('p'); o.id = 'tai'; o.setAttribute('role', 'status'); const f = $('.gbox form'); if (f) f.after(o); else ($('#app main') || app).append(o); }
-  o.textContent = phan < 1 ? `Đang tải bài học, xong ${Math.round(phan * 100)}%. Lần đầu mới lâu thế này, các lần sau mở nhanh hơn.` : 'Đang mở...';
+  o.textContent = dut || (phan < 1 ? `Đang tải bài học, xong ${Math.round(phan * 100)}%. Lần đầu mới lâu thế này, các lần sau mở nhanh hơn.` : 'Đang mở...');
 };
+const hoac = (p, ms) => { let h; return Promise.race([p, new Promise((_, no) => { h = setTimeout(() => no(new Error('treo')), ms); })]).finally(() => clearTimeout(h)); };
 const lay = () => tai = tai || (async () => {
-  const r = await fetch(nen ? 'noi-dung-nen.bin' : 'noi-dung.bin'); if (!r.ok) throw new Error();
-  const n = +r.headers.get('content-length') || 0; if (!r.body || !n) return new Uint8Array(await r.arrayBuffer());
-  const l = [], doc = r.body.getReader(); let i = 0;
-  for (;;) { const x = await doc.read(); if (x.done) break; l.push(x.value); i += x.value.length; phan = Math.min(.99, i / n); tien(); }
-  const d = new Uint8Array(i); i = 0; for (const x of l) { d.set(x, i); i += x.length; } phan = 1; tien(); return d;
-})().catch(() => { tai = null; phan = 0; throw new Error('Chưa tải được bài học. Em kiểm tra mạng rồi thử lại nhé.'); });
+  let l = [], i = 0, n = 0, tag = '', noi = false;
+  for (let hong = 0; ;) {
+    const bo = new AbortController(), dau = i;
+    try {
+      const r = await hoac(fetch(TEP, { signal: bo.signal, ...(i ? { headers: { Range: `bytes=${i}-`, ...(tag ? { 'If-Range': tag } : {}) } } : {}) }), 15000);
+      if (r.status === 416) { l = []; i = 0; throw 0; }
+      if (!r.ok) throw 0;
+      // Máy chủ gửi lại từ đầu (có bản mới, hoặc không cho tải tiếp) thì bỏ phần cũ.
+      if (r.status !== 206) { l = []; i = 0; n = +r.headers.get('content-length') || 0; tag = r.headers.get('etag') || ''; } else noi = true;
+      if (/^W\//.test(tag)) tag = '';
+      if (!r.body) { l = [new Uint8Array(await r.arrayBuffer())]; i = l[0].length; break; }
+      const doc = r.body.getReader();
+      for (;;) { const x = await hoac(doc.read(), 12000); if (x.done) break; l.push(x.value); i += x.value.length; dut = ''; if (n) phan = Math.min(.99, i / n); tien(); }
+      if (n && i < n) throw 0;
+      break;
+    } catch (e) {
+      bo.abort(); if (gone) throw e;
+      hong = i > dau ? 1 : hong + 1; if (hong > 6 && navigator.onLine !== false || hong > 60) throw e;
+      dut = navigator.onLine === false ? NOI_MANG.mat : `Mạng rớt giữa chừng, đang tải tiếp${phan ? ` từ ${Math.round(phan * 100)}%` : ''}.`; tien();
+      await new Promise(x => { const h = setTimeout(x, navigator.onLine === false ? 5000 : Math.min(8000, 500 * 1.8 ** hong)); addEventListener('online', () => { clearTimeout(h); setTimeout(x, 200); }, { once: true }); });
+    }
+  }
+  const d = new Uint8Array(i); i = 0; for (const x of l) { d.set(x, i); i += x.length; } phan = 1; dut = ''; tien();
+  // Tệp ghép từ nhiều lần tải thì trang tự cất, lần sau khỏi tải lại.
+  if ((noi || !(navigator.serviceWorker && navigator.serviceWorker.controller)) && window.caches) caches.open('trang-v1').then(c => c.put(TEP, new Response(d, { headers: { 'content-type': 'application/octet-stream', 'content-length': d.length } }))).catch(() => {});
+  return d;
+})().catch(() => { tai = null; phan = 0; dut = ''; throw new Error(navigator.onLine === false ? 'Máy đang mất mạng nên chưa tải được bài học. Bật Wi-Fi hoặc 4G rồi bấm lại nhé.' : 'Mạng yếu quá nên chưa tải được bài học. Thử đổi giữa Wi-Fi và 4G rồi bấm lại nhé.'); });
 async function open_(k, more) {
   // Mở trong chớp mắt thì không cần báo, chờ quá nửa giây mới hiện dòng tiến độ.
   const h = setTimeout(() => { cho = true; tien(); }, 500);
@@ -958,10 +1073,10 @@ async function preview(code) {
 }
 const SEND = {
   preF: () => { const m = /(?:lop=|[/]s[/])([\w-]{30,200})/.exec($('#pc').value); if (!m) return preview($('#pc').value); location.hash = 'lop=' + m[1]; },
-  hsF: async () => { const r = await call('enter', $('#hsU').value, $('#hsP').value); set('ses', { ...r.acc, token: r.token }); await open_(r.k); },
+  hsF: async () => { const u = $('#hsU').value, r = await call('enter', u, $('#hsP').value); nhoTen(u); veCo(''); set('ses', { ...r.acc, token: r.token }); await open_(r.k); },
   newF: async () => { const user = $('#nU').value.trim().toLowerCase(); await call('join', { name: $('#nN').value, klass: $('#nK').value, user, pw: $('#nP').value }); sent = user; role = 'sent'; draw(); },
   qmF: async () => { await call('forgot', $('#qU').value); role = 'quen2'; draw(); },
-  loginF: async () => { const t = await call('login', $('#pw').value), k = await call('t_key', t); set('ses', null); await open_(k, { t }); }
+  loginF: async () => { const t = await call('login', $('#pw').value), k = await call('t_key', t); set('ses', null); veCo(t); await open_(k, { t }); }
 };
 document.addEventListener('submit', async e => {
   if (gone) return;
@@ -970,8 +1085,8 @@ document.addEventListener('submit', async e => {
 });
 document.addEventListener('click', e => { const b = !gone && e.target.closest('[data-do=role]'); if (b) { role = b.dataset.r; draw(); const i = $('.gbox input'); if (i) i.focus(); } });
 
-const k = get('k'), ses = get('ses');
-if (k && (!URL_ || ses)) open_(k).catch(e => { if (e.key) set('k', null); draw(); toast(e.key ? 'Em đăng nhập lại giúp cô nhé.' : e.message); });
+const k = get('k'), ses = get('ses'), gv = URL_ ? veCu() : '';
+if (k && (!URL_ || ses || gv)) open_(k, gv && !ses ? { t: gv } : null).catch(e => { if (e.key) set('k', null); draw(); toast(e.key ? 'Em đăng nhập lại giúp cô nhé.' : e.message); });
 else {
   draw();
   // Chỉ tải sẵn khi có người bắt đầu gõ vào ô đăng nhập. Tệp vẫn khóa, chưa được duyệt thì không có chìa mở.
