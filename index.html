@@ -884,6 +884,16 @@ html{scroll-padding-bottom:120px}
 @media(max-width:900px){.forms.ba{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.baip .lvl:nth-child(n){grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.baip .lvl>:nth-child(n){grid-column:1}.baip .lvl>button:nth-child(n){grid-column:2;grid-row:1/6;align-self:center;margin:0;min-width:0}}
 @media(max-width:560px){.baink{gap:10px}.baink button{padding:12px 16px}.baink b{font-size:16px}}
+/* ---------- Bản 74: hộp in đề, tải về Word ---------- */
+dialog:has(>.pdlg){width:min(640px,calc(100vw - 24px))}.pdlg fieldset .sm{margin:10px 0 0}.pdk{display:grid;gap:0 18px}.pdk .chk{min-height:44px}.pdk .chk:has(:disabled){opacity:.5}
+.pdau{border:1px solid var(--line);border-radius:18px}.pdau summary{list-style:none;cursor:pointer;min-height:48px;padding:12px 18px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:12px}.pdau summary::-webkit-details-marker{display:none}
+.pdau summary::after{content:"";width:9px;height:9px;flex:none;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}.pdau[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.pdau>div{display:grid;gap:14px;padding:4px 18px 18px}.pdau textarea{min-height:76px}
+.thu{margin:6px 0 0}
+@media(max-width:560px){.pdlg .row.end{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pdlg .row.end .main{grid-column:1/-1;grid-row:1}.pdlg .row.end button{width:100%;justify-content:center}}
+@media print{.pp header>div:first-child span,.pp header>div:first-child b{display:block}.pbt{width:100%;border-collapse:collapse;font-size:10.5pt}.pbt th,.pbt td{border:1px solid #777;padding:3px 6px;text-align:left;vertical-align:top}.pbt tr{break-inside:avoid}.pbt th{background:#e8eef1}.pbt td:nth-child(1){width:23%}.pbt td:nth-child(2){width:19%}.pbt td:nth-child(3){width:24%}.pgn{margin:0 0 6px;break-inside:avoid}.pgi{margin:0 0 4px;break-inside:avoid}}
+/* Nút trong thanh dưới trang luôn nhìn thấy, nên bấm phím Tab tới đó thì trang đứng yên (html chừa 120px dưới đáy, xem v36.css). */
+.bar :is(button,a,input,select){scroll-margin-bottom:-120px}
 
 </style>
 <script>
@@ -939,7 +949,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "oz2J8nLuMcrIIw1MO+ppDA==", "i": "Sb6rOP+H7HyoBdsr", "n": 600000, "c": "z41i+U8DthdsS9xkAjA8ulGMSu02N1B4UhxSzOSvvFM51TsQESyaLM+jhw3thn8+"};
+window.XEM_TRUOC = {"s": "nvIJ2zjEiZdQDmNXvD2apQ==", "i": "luZFzAWOzCx318/o", "n": 600000, "c": "KDigB5tgMmNGqI8GYkiaQ2kksjbsyzUf06OJ8zLBXF8Y0KugBXXwQOtvrtLNZ6DC"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
