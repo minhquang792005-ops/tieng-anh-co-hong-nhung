@@ -407,7 +407,7 @@ button.op:hover:where(.hov *):not(:disabled){transform:translateY(-2px);box-shad
 main.drill{max-width:860px}main.drill.dp{max-width:1240px}.pas .read{max-width:none}.prt{margin:44px 0 0;padding-top:28px;border-top:1px solid var(--line);font-size:26px}.prt:first-of-type{border:0;padding-top:0;margin-top:30px}
 .duo .read{margin-top:24px}
 @media(min-width:1000px){.duo,.drill.dp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,3vw,44px);align-items:start}.pas{position:sticky;top:calc(18px/var(--zoom,1))}.pas .read{max-height:calc((100vh - 130px)/var(--zoom,1));overflow:auto;overscroll-behavior:contain}.duo+.duo,.duo+.q{border-top:1px solid var(--line);margin-top:28px}.duo .qsq>.q:first-child{border-top:0}.drill.dp .sheet{padding-top:0}.pasb{display:none}.dp .read{margin-top:0}}
-@media(max-width:560px){.bar .in:has(.pasb){flex-wrap:wrap}.bar .in:has(.pasb) #prog{flex:1 1 50%}.bar .in:has(.pasb) #time{flex:0 1 38%;text-align:right}.bar .in:has(.pasb)>button{flex:1}.aa{min-width:46px;padding-inline:10px}.top b:nth-child(1){flex:1 1 80px}.qk>.row.end{gap:6px}.qk>.row.end button{flex:1 1 auto;padding-inline:10px;font-size:14px}}
+@media(max-width:560px){.bar .in:has(.pasb){flex-wrap:wrap}.bar .in:has(.pasb) #prog{flex:1 1 55%}.bar .in:has(.pasb) #time{flex:1 1 40%;text-align:right}.bar .in:has(.pasb)>button{flex:1}.aa{min-width:46px;padding-inline:10px}.top b:nth-child(1){flex:1 1 80px}.qk>.row.end{gap:6px}.qk>.row.end button{flex:1 1 auto;padding-inline:10px;font-size:14px}}
 /* Trang chủ */
 .cols{gap:22px}.grp{background:var(--card);border-radius:26px;box-shadow:var(--sh);overflow:hidden;transition:box-shadow .25s}.grp:hover:where(.hov *){box-shadow:var(--shh)}.grp+.grp{margin-top:22px}.gpic{position:relative;height:150px;overflow:hidden;background:var(--p-sky1)}.gpic .pic{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s cubic-bezier(.2,.8,.3,1)}.grp:hover:where(.hov *) .pic{transform:scale(1.045)}.gpic::after{content:"";position:absolute;inset:0;background:linear-gradient(light-dark(#12384cb3,#06142ab3),transparent 58%)}.gpic h3:nth-child(n){position:absolute;z-index:1;left:22px;top:16px;color:#fff;margin:0;padding:0;border:0;font-size:25px}.grp .tps:nth-child(n){padding:10px 8px 14px}.grp .tp:nth-child(n){min-height:62px;padding:12px 14px}.grp .tp:hover:where(.hov *):not(:disabled){background:var(--soft);box-shadow:none}
 .cols .grp+.grp .tps{margin:0}
@@ -654,6 +654,22 @@ div.op:has(em){display:grid;grid-template-columns:34px minmax(0,1fr);gap:3px 12p
 .vao .sheet{align-content:start}.vao h2{font-size:24px}@media(min-width:800px){.vao{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .qk>.qkf{position:sticky;bottom:-22px;margin:0 -22px -22px;padding:12px 22px 18px;background:var(--bg);box-shadow:0 -14px 18px -14px light-dark(#12303f40,#000)}.qkf #qkm{margin:0 0 10px;font-size:14px;line-height:1.45}
 @media(max-width:560px){.qkf .row.end{gap:6px}.qkf .row.end button{flex:1 1 auto;padding-inline:10px;font-size:14px}}
+/* ---------- Bản 50: thuật ngữ, trang kết quả, nên học tiếp ---------- */
+button.tm,.fb button.tm{display:inline;min-height:0;margin:0;padding:0;border:0;border-radius:3px;background:none;box-shadow:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:inherit;cursor:help;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:1.5px;text-decoration-color:var(--dim);text-underline-offset:.24em}
+button.tm:hover:where(.hov *){text-decoration-style:solid}
+.tmh{font-size:14px;color:var(--dim)}
+.tpop{max-width:min(360px,calc(100vw - 24px))}.tpop p{margin:6px 0 0}.tpop .tx{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:17px}.tpop .tx small{display:block;color:var(--dim);font-size:14.5px;margin-top:2px}
+.tml{margin:0}.tml>div:first-child{border-top:0;padding-top:4px}.tml>div{display:grid;grid-template-columns:minmax(150px,200px) minmax(0,1fr);gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}.tml dt{font:600 19px/1.35 var(--head)}.tml dd{margin:0;line-height:1.55}.tml dd span,.tml dd small{display:block}.tml dd span{margin-top:6px;font-size:17px}.tml dd small{color:var(--dim);font-size:14.5px}
+.hbh .gtab:has(>:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr));flex-basis:600px}
+.nxc{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding:22px 26px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}.nxc small{font-weight:600;color:var(--pen);font-size:14px}.nxc h2{margin:2px 0 4px;font-size:26px}.nxc p{margin:0}.nxc>div:first-child{flex:1 1 300px}
+.lbox{margin:22px 0;padding:4px 22px;border-radius:18px;background:var(--soft)}.lbox summary h2{font-size:21px}.lbox .forms{margin:4px 0 18px}.lbox[open]{padding-bottom:18px}.lbox h3{margin-top:6px}.lbox .how+p{margin-top:16px}
+.bdh{margin-top:34px;font-size:24px}
+.cmp{margin:12px 0 0;display:grid;gap:6px}.cmp>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px}.cmp dt{color:var(--dim);font-size:15px;line-height:1.6}.cmp dd{margin:0;font-weight:600}.cmp .y dd{color:var(--good)}.cmp .n dd{color:var(--pen)}
+@media(max-width:760px){.tpl .ih{display:contents}.tpl .tnh{order:2}.tpl .cols{order:3}.tpl .nxc{order:1}}
+@media(max-width:560px){.tml>div{grid-template-columns:minmax(0,1fr)}.hbh .gtab:has(>:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr));flex-basis:100%;border-radius:26px}.hbh .gtab:has(>:nth-child(5)) button{grid-column:span 2}.hbh .gtab:has(>:nth-child(5)) button:nth-child(n+4){grid-column:span 3}.nxc{padding:18px 20px}.nxc .row{width:100%}.nxc .row button{flex:1}.lbox{padding-inline:16px;margin-inline:-6px}}
+/* Máy tính bảng dựng đứng và điện thoại to nằm ngang */
+@media(min-width:561px) and (max-width:760px){.grade{grid-template-columns:minmax(150px,auto) minmax(0,1fr)}}
+@media(min-width:761px) and (max-width:1000px){.gv .in{flex-wrap:wrap;row-gap:6px}.gv .brand{display:block;margin-right:auto}.gv .tabs{order:9;flex:1 0 100%;margin:0;justify-content:flex-start;gap:6px}.gv .tabs button{padding-inline:14px}.gv .tabs span{font-size:15px}}
 
 </style>
 <meta name="description" content="Luyện thi tốt nghiệp THPT môn Tiếng Anh: chuyên đề, từ vựng A1 đến C1, đề thi thử và bài cô giao.">
@@ -668,7 +684,7 @@ div.op:has(em){display:grid;grid-template-columns:34px minmax(0,1fr);gap:3px 12p
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-window.XEM_TRUOC = {"s": "iptwGFtMaFguuN9MUQ4uZQ==", "i": "qKuLuaww4JmpG4D9", "n": 600000, "c": "wki/740JjPz+lMN1shvwAqXbKxzb4xOPo/OCVAWizuotxaZ9aa5H1++hVKvo+CeR"};
+window.XEM_TRUOC = {"s": "/zAdJBzzyyGCU7FLMXVz1Q==", "i": "zMYP/2zTSmewdgCP", "n": 600000, "c": "HJ1yQKbRpM7cNsa9CfQX681kW/i5VbKBVZYPe2hBlA09b5r6vCpj3Vhg8YoyhP/I"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
