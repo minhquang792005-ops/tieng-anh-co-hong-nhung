@@ -507,7 +507,7 @@ main.drill{max-width:860px}main.drill.dp{max-width:1240px}.pas .read{max-width:n
 .hero .in{min-height:clamp(400px,34vw,520px)}
 .who .in{grid-template-columns:minmax(0,1.200fr) minmax(0,.7fr) minmax(0,1.700fr);padding-block:18px 22px;align-items:center}
 .who .cal{align-items:center;gap:14px}.who .cal p{margin-right:10px}.cal b{font-size:48px}
-.exd summary{background:#ffffff1f;border:0;color:#fff;white-space:nowrap}.exd summary:hover:where(.hov *){background:#ffffff38}.exd>div{color:var(--ink);padding:18px}.who .exd label{color:var(--ink);width:auto}.who .exd input{color:var(--ink);color-scheme:light dark;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.exd summary{background:#ffffff1f;border:0;color:#fff;white-space:nowrap}.exd summary:hover:where(.hov *){background:#ffffff38}.exd>div{color:var(--ink);padding:18px}.who .exd label{color:var(--ink);width:auto}.who .exd input{color:var(--ink);color-scheme:inherit;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .who:has(.exd[open]){position:relative;z-index:5}
 .home{gap:44px;padding-block:44px 64px}
 .msgs blockquote{padding:16px 22px}.msgs blockquote p{font-size:18px}.msgs footer{margin-top:6px}
@@ -672,6 +672,29 @@ button.tm:hover:where(.hov *){text-decoration-style:solid}
 @media(min-width:761px) and (max-width:1000px){.gv .in{flex-wrap:wrap;row-gap:6px}.gv .brand{display:block;margin-right:auto}.gv .tabs{order:9;flex:1 0 100%;margin:0;justify-content:flex-start;gap:6px}.gv .tabs button{padding-inline:14px}.gv .tabs span{font-size:15px}}
 
 </style>
+<script>
+/* Trình duyệt cũ (iPhone 7, 8, X và máy Android lâu không cập nhật) không hiểu light-dark() trong CSS: thay bằng màu ban ngày hoặc ban đêm ngay khi mở trang. */
+(function () {
+  if (window.AbortSignal && !AbortSignal.timeout) AbortSignal.timeout = function (ms) { var c = new AbortController(); setTimeout(function () { c.abort(); }, ms); return c.signal; };
+  if (!Object.hasOwn) Object.hasOwn = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  if (window.CSS && CSS.supports && CSS.supports('color', 'light-dark(#fff,#000)')) return;
+  var st = document.querySelector('style'), src = st.textContent, de = document.documentElement, mq = matchMedia('(prefers-color-scheme:dark)'), night = '';
+  function pick(css, dark) {
+    var out = '', i = 0, j, k, sau, cat, c;
+    while ((j = css.indexOf('light-dark(', i)) >= 0) {
+      for (k = j + 11, sau = 1, cat = 0; sau && k < css.length; k++) { c = css.charAt(k); if (c === '(') sau++; else if (c === ')') sau--; else if (c === ',' && sau === 1 && !cat) cat = k; }
+      out += css.slice(i, j) + (dark ? css.slice(cat + 1, k - 1) : css.slice(j + 11, cat)); i = k;
+    }
+    return out + css.slice(i);
+  }
+  // Khung cảnh ban đêm (.night) dùng màu đêm cả khi trang đang ở chế độ ban ngày.
+  src.replace(/:root\{([^}]*)\}/g, function (m, b) { night += b.split(';').filter(function (x) { return x.indexOf('light-dark(') > 0; }).join(';') + ';'; });
+  night = '.night{' + night + '}'; src.replace(/(?:^|\})\s*(\.[\w-]+)\{([^{}]*light-dark\([^{}]*)\}/g, function (m, s, b) { night += '.night ' + s + '{' + b + '}'; });
+  function paint() { st.textContent = pick(src, (de.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light')) === 'dark') + pick(night, true); }
+  paint(); new MutationObserver(paint).observe(de, { attributes: true, attributeFilter: ['data-theme'] });
+  if (mq.addEventListener) mq.addEventListener('change', paint);
+})();
+</script>
 <meta name="description" content="Luyện thi tốt nghiệp THPT môn Tiếng Anh: chuyên đề, từ vựng A1 đến C1, đề thi thử và bài cô giao.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b4b63'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23f0cf9f'/%3E%3Cpath d='M32 20v12l8 6' fill='none' stroke='%231b4b63' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
@@ -683,8 +706,15 @@ button.tm:hover:where(.hov *){text-decoration-style:solid}
 <div id="app"><main class="in"><p>Đang mở trang...</p></main></div>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
+<script>var MAY_MOI = (o => o?.a ?? 1)({});</script>
 <script>
-window.XEM_TRUOC = {"s": "/zAdJBzzyyGCU7FLMXVz1Q==", "i": "zMYP/2zTSmewdgCP", "n": 600000, "c": "HJ1yQKbRpM7cNsa9CfQX681kW/i5VbKBVZYPe2hBlA09b5r6vCpj3Vhg8YoyhP/I"};
+if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.crypto || !crypto.subtle) {
+  window.MAY_CU = 1;
+  document.getElementById('app').innerHTML = '<main class="in" style="padding-block:40px"><h1>Máy này đang dùng bản cũ</h1><p style="margin-top:14px">Em vào Cài đặt của điện thoại, cập nhật phần mềm và trình duyệt rồi mở lại trang. iPhone cần từ iOS 15.4 trở lên.</p><p style="margin-top:10px">Nếu máy không cập nhật được nữa, em mở trang bằng điện thoại hoặc máy tính khác nhé. Tài khoản và tiến độ của em vẫn còn nguyên.</p></main>';
+}
+</script>
+<script>
+window.XEM_TRUOC = {"s": "Rw6F+QgTbucRuteyZLoFIQ==", "i": "KsBAnXLMaSKa3T6d", "n": 600000, "c": "Cp1dDQYDFL5SYTC9lirUB2v0OWT/FeapIaXYjlSuq0PzLeutzLmkEjitMi23GOIQ"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
@@ -823,7 +853,7 @@ const toast = m => { $('#toast').textContent = m; clearTimeout(tt); tt = setTime
 FORMS.pre = () => `<h1>Trang chưa mở</h1><p>Cô đã gửi đường dẫn của lớp thì em mở đúng đường dẫn đó nhé. Chưa có thì em đợi cô báo.</p><form id="preF" class="gap">${field('pc', 'Mã xem trước', 'autocomplete="off" autocapitalize="none" spellcheck="false" required', 'Dành cho người chuẩn bị trang. Dán đường dẫn của lớp vào đây cũng được.')}<button class="main">Mở xem trước</button></form>`;
 // Đang mở trang mà bấm một đường dẫn lớp khác thì trình duyệt chỉ đổi phần sau dấu #, phải tải lại.
 if (typeof MAY_CHU === 'string' && !MAY_CHU.trim()) addEventListener('hashchange', () => location.reload());
-const draw = () => { app.innerHTML = gateBox(role, sent); };
+const draw = () => { if (!window.MAY_CU) app.innerHTML = gateBox(role, sent); };
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
 async function call(name, ...args) {
