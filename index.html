@@ -502,6 +502,43 @@ main.drill{max-width:860px}main.drill.dp{max-width:1240px}.pas .read{max-width:n
 .otd small{color:var(--dim)}@media(min-width:761px){.otd small{display:none}}
 .pband p+.mini{margin-top:18px}.lvg .row{padding-bottom:14px}.lvg .row h2{margin:0}.lvg.sheet,.lvh.sheet{padding-block:24px}.lvg ul:first-child .lv:first-child{border-top:0}.lvp small{margin-top:4px}.lvh summary{cursor:pointer}
 
+/* ---------- Bản 18: gọn mắt hơn ---------- */
+.index{content-visibility:visible}
+.hero .in{min-height:clamp(400px,34vw,520px)}
+.who .in{grid-template-columns:minmax(0,1.200fr) minmax(0,.7fr) minmax(0,1.700fr);padding-block:18px 22px;align-items:center}
+.who .cal{align-items:center;gap:14px}.who .cal p{margin-right:10px}.cal b{font-size:48px}
+.exd summary{background:#ffffff1f;border:0;color:#fff;white-space:nowrap}.exd summary:hover{background:#ffffff38}.exd>div{color:var(--ink);padding:18px}.who .exd label{color:var(--ink);width:auto}.who .exd input{color:var(--ink);color-scheme:light dark;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.who:has(.exd[open]){position:relative;z-index:5}
+.home{gap:44px;padding-block:44px 64px}
+.msgs blockquote{padding:16px 22px}.msgs blockquote p{font-size:18px}.msgs footer{margin-top:6px}
+.home h2{font-size:clamp(23px,2.200vw,28px)}
+.ends{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.600fr);gap:24px clamp(28px,5vw,80px);align-items:start;border-top:1px solid var(--line);padding-top:32px}.ends .pulse{margin:0;padding:0;border:0}.ends .quick:first-child{grid-column:1/-1}
+.quick h3{font:600 19px/1.300 var(--head);margin:0 0 12px}.quick>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.quick button{display:grid;gap:3px;text-align:left;border-radius:var(--r);padding:14px 18px;align-content:start}.quick b{font-weight:600}.quick small{color:var(--dim);font-size:14px;font-weight:400;line-height:1.350}
+/* Phần gập lại */
+.fold>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding-right:34px;position:relative;font-weight:600;min-height:44px;align-content:center}.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.fold[open]>summary::after{transform:translateY(4px) rotate(225deg)}.fold>summary h2,.fold>summary h3{margin:0}
+.home .fold>summary{display:inline-flex;color:var(--dim)}.home .fold[open]>summary{margin-bottom:8px}.msgs .fold blockquote{margin-top:10px}.fold.mkf{padding-block:20px}.mkf>.gap{margin-top:20px}.mkf>summary>span{font-weight:400}
+.gst{border-top:1px solid var(--line)}.gst:first-of-type{border:0;margin-top:8px}.gst>summary{padding-block:12px}.gst>summary h3{font-size:19px}.gst small{color:var(--dim);font-weight:400}.gst[open]{padding-bottom:12px}
+/* Chuyên đề, từ vựng, thi thử, tiến bộ */
+.ih{align-items:end;margin-bottom:0}.ih h1+p{margin-top:8px}.tools{gap:8px}.tools button{min-height:44px;padding:8px 16px}
+.stab{max-width:380px;width:100%}.pband .stab{background:#ffffff24;margin-bottom:22px;max-width:320px}.pband .stab button{color:#fff}.pband .stab [aria-pressed=true]{background:#fff;color:#12384c}
+.trail{height:clamp(170px,20vw,290px)}
+.exams{grid-template-columns:repeat(3,minmax(0,1fr))}.exams article:nth-child(n){grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 14px;padding:20px 22px}.exams article>button{grid-column:2;grid-row:1/3}.exams article>p{grid-column:1;margin:0}
+.byp ul{gap:0;background:var(--card);border-radius:var(--r);box-shadow:var(--sh)}.byp li:nth-child(n){background:none;box-shadow:none;border-radius:0;padding-block:14px}.byp li+li{border-top:1px solid var(--line)}.byp li b{font-size:18px}
+.stamps figure:not(.on){opacity:.75}
+.nbx:nth-child(n){padding-block:22px}.rcard:nth-child(n){min-height:230px}
+/* Góc cô giáo */
+.gv+.pband .in{min-height:clamp(230px,20vw,290px);padding-block:26px 34px}.dkh h2{font-size:26px}.mr>div{min-width:200px}
+main .gap>.sheet:has(>.list){padding-block:10px}
+@media(max-width:1080px){.exams{grid-template-columns:repeat(2,minmax(0,1fr))}.quick>div{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.hero .in,.gv+.pband .in{min-height:0}.gv+.pband .in{padding-block:22px 0}.scene,.hero .scene{height:clamp(200px,44vw,360px)}.ends{grid-template-columns:minmax(0,1fr);gap:32px}.gv+.pband .pic{height:clamp(120px,26vw,220px)}}
+@media(max-width:760px){.home{gap:34px;padding-block:28px 48px}.demo .in{gap:4px;flex-wrap:nowrap}.demo button{white-space:nowrap}.dl{display:none}.who .cal{flex-wrap:wrap;gap:10px}.who .cal p{flex:1 0 100%;margin:0}.cal b{font-size:40px}.exd>div{left:0;right:auto}
+.quick button{padding:12px 14px}.theme:nth-child(n){grid-template-columns:104px minmax(0,1fr);padding:0;column-gap:0;align-content:center}.theme .tpic{grid-column:1;grid-row:1/6;height:100%;min-height:104px;margin:0}.theme:nth-child(n)>b,.theme:nth-child(n)>small,.theme .hand:nth-child(n),.theme:nth-child(n) .boxes{grid-column:2;padding-inline:16px}.theme>b{grid-row:1;padding-top:12px;font-size:19px}.theme .hand:nth-child(n){grid-row:2;font-size:14px}.theme:nth-child(n) .boxes{grid-row:3;margin:4px 16px 0;padding:0}.theme>small{grid-row:4;padding-block:4px 12px}
+.themes{gap:12px}.gpic{height:92px}.night .scene{height:210px}.stamps{grid-template-columns:repeat(4,minmax(0,1fr))}.stamps figcaption{font-size:12px}.demo button{flex:none;padding-inline:6px}.who .in{gap:14px}.hello{white-space:normal}.hello b{font-size:20px}}
+@media(max-width:560px){.exams{grid-template-columns:minmax(0,1fr)}.tools>span{flex-basis:100%}}
+.two{align-items:start}.two .card{padding:clamp(20px,2.400vw,30px)}.two .sheet{padding:clamp(20px,2.400vw,30px)}.two h2{font-size:26px}
+.night .scene{height:clamp(210px,36vw,490px)}
+@media(min-width:901px){.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,light-dark(#12384cb8,#06142ab8),transparent 46%)}.hero .in{z-index:1}}
+
 </style>
 <meta name="description" content="Luyện thi tốt nghiệp THPT môn Tiếng Anh: chuyên đề, từ vựng A1 đến C1, đề thi thử và bài cô giao.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b4b63'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23f0cf9f'/%3E%3Cpath d='M32 20v12l8 6' fill='none' stroke='%231b4b63' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -515,7 +552,7 @@ main.drill{max-width:860px}main.drill.dp{max-width:1240px}.pas .read{max-width:n
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-window.XEM_TRUOC = {"s": "4U/0XVyIOMFLBdKqJcApYw==", "i": "UTze/cHzNYXNj8uB", "n": 600000, "c": "D5AlqDOSFP2vPOk7e6P2IybwcxRmzGPYAg+tpuhTG4dDJ8aV2xzhY0elBKRLmtJt"};
+window.XEM_TRUOC = {"s": "fQZhAkILC8R4vyePdYFWlw==", "i": "6KzqtCua0cgKJuMp", "n": 600000, "c": "UphMuBpyYBsqnuDbMFA1SU7m759YZsh3zpz9uiP1maaKglIKKUEyxMP6oH4eM9Nd"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
@@ -641,9 +678,10 @@ async function call(name, ...args) {
   }
 }
 async function open_(k, more) {
-  const r = await fetch('noi-dung.bin'); if (!r.ok) throw new Error('Chưa tải được nội dung. Em kiểm tra mạng rồi thử lại nhé.');
+  const nen = 'DecompressionStream' in window, r = await fetch(nen ? 'noi-dung-nen.bin' : 'noi-dung.bin'); if (!r.ok) throw new Error('Chưa tải được nội dung. Em kiểm tra mạng rồi thử lại nhé.');
   const d = new Uint8Array(await r.arrayBuffer()), key = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
   let t; try { t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, key, d.slice(12)); } catch (e) { const x = new Error('Chìa khóa trên máy chủ không khớp với trang. Em báo cô giúp nhé.'); x.key = 1; throw x; }
+  if (nen) t = await new Response(new Blob([t]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   gone = true; set('k', k); window.MO = more || {};
   const s = document.createElement('script'); s.textContent = new TextDecoder().decode(t); document.body.append(s);
 }
