@@ -804,6 +804,8 @@ div.op{gap:3px 12px}div.op:has(em){display:flex;flex-wrap:wrap;gap:3px 12px}div.
 /* iPhone tự phóng to cả trang khi chạm vào ô nhập có chữ dưới 16px, xong không thu lại. */
 input,select,textarea{font-size:max(16px,1em)}
 @supports (-webkit-touch-callout:none){input[type=datetime-local],input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%}::-webkit-date-and-time-value{text-align:left;min-height:1.4em}}
+/* Bản 71. Thanh dưới trang luôn nằm đè lên mép dưới: chừa chỗ để ô đang gõ hay câu vừa nhảy tới không bị thanh ấy che. */
+html{scroll-padding-bottom:120px}
 
 </style>
 <script>
@@ -859,7 +861,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "P+jtlUfnvAFY/zoJkbafgg==", "i": "a0cPcrcso/DLdbed", "n": 600000, "c": "VGXjlSXGZcgYoAqaLm5yH39L/VhlLoS3PljDaGZ5dcU+UCMMbOjdOs4kDCSv7Nps"};
+window.XEM_TRUOC = {"s": "jtqSS2Wp88SL4o4Pc1Qczw==", "i": "VAyKyMWnKO9sUBO0", "n": 600000, "c": "mFg/5U2sQJSA/vTrcd8EiKQYO8M1IYxbS7PJEqY39d3b5hbIqTdHXstqj5ZYzRcP"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
@@ -952,7 +954,7 @@ const TRAIL = lv => {
    Dùng chung cho trang cửa (cua.js) và ứng dụng (app.js).
    Lâu chưa thấy trả lời thì gửi thêm một lượt chứ không bỏ lượt trước, lượt nào về trước thì dùng. Mất mạng thì đứng đợi, có mạng là đi tiếp.
    Mỗi việc có một mã riêng giữ nguyên qua các lượt gửi, nên máy chủ chỉ làm một lần dù nhận được nhiều lần. */
-const CAN_MA = /^(enter|join|s_(password|ask)|t_(save|note|addUsers|resets?))$/;
+const CAN_MA = /^(enter|join|s_(password|ask)|t_(save|note|addUsers|resets?|doiMk))$/;
 const maMoi = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
 let viecDo = {};
 // Việc vừa hỏng vì mạng mà bấm lại y hệt thì dùng lại mã cũ: lần trước có thể đã xong, chỉ rơi mất câu trả lời.
@@ -1052,7 +1054,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('focusout', e => { const i = e.target; if (/^(nU|hsU|qU)$/.test(i.id)) i.value = asciiName(i.value); else if (i.id === 'nK') i.value = klassOf(i.value); });
 /* Hai chuyện hay làm gõ sai mật khẩu: bộ gõ tiếng Việt đang bật (chữ bị thêm dấu mà ô mật khẩu chỉ hiện chấm tròn), và phím Caps Lock. Nhắc ngay dưới ô đang gõ. */
-const O_GO = /^(hsU|hsP|nU|nP|qU|pw|p0|p1)$/;
+const O_GO = /^(hsU|hsP|nU|nP|qU|pw|p0|p1|g0|g1)$/;
 function nhacGo(i, t) { let m = i.parentNode.querySelector('.bgo'); if (!t) { if (m) m.remove(); return; } if (!m) { m = document.createElement('small'); m.className = 'bgo pen'; m.setAttribute('role', 'status'); i.after(m); } if (m.textContent !== t) m.textContent = t; }
 const coDau = i => /[^ -~]/.test(i.value) ? (document.documentElement.classList.contains('hov') ? 'Bộ gõ tiếng Việt đang bật nên chữ gõ vào bị thêm dấu. Tắt bộ gõ rồi gõ lại ô này nhé.' : 'Bàn phím tiếng Việt vừa thêm dấu vào chữ. Đổi bàn phím sang tiếng Anh rồi gõ lại ô này nhé.') : '';
 document.addEventListener('input', e => { if (O_GO.test(e.target.id)) nhacGo(e.target, coDau(e.target)); });
