@@ -567,6 +567,21 @@ dialog.bqr{text-align:center;width:min(560px,94vw)}.bqr .qr{width:min(400px,72vw
 #nx{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));width:100%;min-height:54px;z-index:2}
 .wt tr{display:grid;gap:2px;padding:14px 0}.wt tr+tr{border-top:1px solid var(--line)}.wt td:nth-child(n){display:block;width:auto;padding:0;border:0}.wt td:last-child:nth-child(3){display:none}.wt td:first-child small{display:inline;margin-left:10px}}
 @media(max-width:560px){.exams{grid-template-columns:1fr 1fr;gap:12px}.exams article:nth-child(n){grid-template-columns:minmax(0,1fr);padding:16px;gap:4px;border-radius:18px}.exams article>div>span{display:none}.exams article>button:nth-child(n){grid-column:1;grid-row:auto;width:100%;margin-top:8px}.exams article>p{font-size:15px}}
+/* ---------- Bản 23: góc cô giáo gọn tay hơn ---------- */
+.sbn{justify-content:space-between;margin-bottom:14px}.dels{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.fst h2 small{font:400 16px/1.4 'Libre Franklin','Segoe UI',system-ui,sans-serif;color:var(--dim);margin-left:8px;white-space:nowrap;display:inline}
+.rvo b,.rvw b{font-size:17px}.rvo span,.rvw span{font-size:16px}
+.rv .note{font-size:16px}
+.bk td button{min-width:44px}
+.outs summary{min-height:40px;display:list-item;padding:8px 0}
+@media(max-width:760px){
+.gv .in{justify-content:space-between}
+.top:has(~.subv) .in{flex-wrap:nowrap}.top:has(~.subv) b{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top:has(~.subv) button{padding-inline:14px;white-space:nowrap;flex:none}
+.subv~.bar .grow:empty{display:none}.subv~.bar .grow{flex:1 1 0}.subv~.bar .main{flex:none}.subv~.bar .grow:empty~.main{flex:1}
+.bar .in:has(#sum){flex-wrap:wrap}.bar #sum{flex:1 0 100%}.bar #sum~button{flex:1 1 auto}
+.fst .dn{display:none}
+.bk th,.bk td{padding:6px}.bk thead th:first-child{padding-left:14px}.bk tbody th{padding-left:4px}.bk tbody th button{white-space:normal;text-align:left;width:132px;line-height:1.3;padding:6px 10px}.bk tr>:nth-child(3){display:none}.bk thead button{width:112px;padding:6px}
+.gv+.pband .pic{height:104px}}
 
 </style>
 <meta name="description" content="Luyện thi tốt nghiệp THPT môn Tiếng Anh: chuyên đề, từ vựng A1 đến C1, đề thi thử và bài cô giao.">
@@ -581,7 +596,7 @@ dialog.bqr{text-align:center;width:min(560px,94vw)}.bqr .qr{width:min(400px,72vw
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-window.XEM_TRUOC = {"s": "kNHRBX2ISf1a6f84kXK16g==", "i": "3iJJVLQptQkuAoO5", "n": 600000, "c": "3I7e5MKSkpAJqiopfGI/L04nRqEFaK19VjX2oKPYRpc95PB4Wt5ODwjt1NfHRmGi"};
+window.XEM_TRUOC = {"s": "Uiz6E+GIMG0rSvt+PEhzIA==", "i": "DL/PMe49rkTKK6B1", "n": 600000, "c": "+JttnpYSwQQVhWniBmYYLZYudJdbdKFDEFsx/rlJN+TjbTLuZBYSGQQzk2gr8mgH"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
