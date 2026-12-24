@@ -856,6 +856,34 @@ html{scroll-padding-bottom:120px}
 .chc{position:sticky;bottom:0}.chnut{flex:1 1 100%}.chnut button{flex:1 1 0;padding-inline:10px}.chdoi>div{flex:1 1 140px}.chdoi button:first-child{flex:1 1 auto;justify-content:space-between}
 .chhang li{grid-template-columns:minmax(0,1fr) auto}.chhang i{grid-column:1/-1;grid-row:2;height:18px}}
 @media(max-width:560px){.chops{grid-template-columns:minmax(0,1fr)}.chdoi .tru{padding-inline:9px}.chdoi button{padding-inline:10px;gap:8px}}
+/* ---------- Bản 73: học theo sách ---------- */
+/* Nền tối: mục đang chọn phải nổi hẳn khỏi thanh chọn */
+.gtab [aria-pressed=true]{background:light-dark(#fff,#2b5069)}
+.cach{max-width:400px;margin:14px 0 12px}.tpl .ih .cach+p,.sachp .ih .cach+p{margin:0}.sachp .ih{margin-bottom:0}
+/* Mục lục: hai trang sách mở ra, giữa có nếp gấp */
+.cuon{border-radius:26px;background:light-dark(#fffaf0,#12273b);box-shadow:var(--shh);padding:clamp(18px,2.6vw,34px) clamp(14px,3vw,42px) clamp(14px,2vw,26px);overflow:hidden}
+.cuon header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:0 0 clamp(14px,1.8vw,22px);border-bottom:1px solid light-dark(#dccfb2,#2f4d66)}
+.cuon h2{font-size:clamp(26px,3vw,36px);flex:1 1 auto}.cuon header p{margin:0;color:light-dark(#5d6a68,#9fb4ba);flex:1 1 0;text-align:right;white-space:nowrap}
+.cuon .gtab{grid-template-columns:repeat(3,minmax(0,1fr));flex:0 1 330px;background:light-dark(#f1e6cd,#0a1828)}.cuon .gtab button{white-space:nowrap;padding-inline:10px}
+.tr2{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(48px,6.4vw,92px)}.tr2 ol{list-style:none;margin:0;padding:6px 0 0}
+.tr2::before{content:"";position:absolute;top:0;bottom:-40px;left:50%;width:88px;margin-left:-44px;pointer-events:none;background:linear-gradient(90deg,transparent,light-dark(#7c4a350f,#0003) 38%,light-dark(#7c4a3533,#0007) 50%,light-dark(#7c4a350f,#0003) 62%,transparent)}
+.tr2 li+li{border-top:1px solid light-dark(#eadfc6,#23405a)}
+.bai{display:grid;grid-template-columns:46px minmax(0,1fr) 146px;gap:4px 14px;align-items:center;width:calc(100% + 20px);margin:5px -10px;padding:12px 10px;min-height:96px;text-align:left;background:none;border:0;border-radius:16px;font-weight:400}
+.bai.chua{grid-template-columns:46px minmax(0,1fr) 22px}.bai:hover:where(.hov *):not(:disabled){background:light-dark(#fff,#1a3650);box-shadow:var(--sh)}.bai .stt{font:600 36px/1 var(--head);color:var(--pen);text-align:center}
+.bt b{display:block;font:600 20px/1.250 var(--head)}.bt>span{display:block;margin-top:2px}.bt small,.btd small{display:block;font-size:14px;line-height:1.400;color:light-dark(#5d6a68,#9fb4ba)}.bt small{margin-top:2px}
+.bai .ar{justify-self:end;color:light-dark(#a08d63,#5b8296)}.bai:hover:where(.hov *) .ar{transform:translateX(4px);color:var(--pen)}.btd{display:grid;gap:6px}.btd.good small{color:var(--good);font-weight:600}.btd .pb{background:light-dark(#eadfc6,#23405a)}
+.an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1000px){.tr2{grid-template-columns:minmax(0,1fr)}.tr2::before{display:none}.tr2 ol+ol{border-top:1px solid light-dark(#eadfc6,#23405a);padding-top:0}}
+@media(max-width:640px){.bai:nth-child(n){grid-template-columns:36px minmax(0,1fr) auto;min-height:0;gap:8px 12px}.bai .stt{font-size:30px;align-self:start}.btd{grid-column:2/-1;grid-template-columns:72px minmax(0,1fr);align-items:center}.cuon h2{flex:1 1 0;white-space:nowrap}.cuon .gtab{order:3;flex:1 1 100%}}
+/* Một bài */
+.baip .lvl{align-content:start}.baip .lvl .hand{font-size:16px;line-height:1.450;margin:0}.baip .lvl button{margin-top:auto}
+.forms.ba{grid-template-columns:repeat(3,minmax(0,1fr))}.forms.ba p{margin:0}.forms.ba .hand{margin-top:6px}.forms.ba .hand b{font:inherit;font-weight:700;color:var(--pen)}
+.baip .sheet>p.row{margin:20px 0 0}
+.tub .phr small+small{color:var(--ink)}.tub .phr small{display:block}
+.baink{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.baink button{display:grid;gap:2px;align-content:start;text-align:left;border-radius:20px;padding:14px 22px}.baink .sau{text-align:right}.baink small{color:var(--dim);font-weight:400;font-size:14px}.baink b{font:600 18px/1.300 var(--head)}
+@media(max-width:900px){.forms.ba{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.baip .lvl:nth-child(n){grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.baip .lvl>:nth-child(n){grid-column:1}.baip .lvl>button:nth-child(n){grid-column:2;grid-row:1/6;align-self:center;margin:0;min-width:0}}
+@media(max-width:560px){.baink{gap:10px}.baink button{padding:12px 16px}.baink b{font-size:16px}}
 
 </style>
 <script>
@@ -911,7 +939,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "6R9OS/JGe7ZvCAqKAgp9TQ==", "i": "UWMuwNyFCQYWe2jB", "n": 600000, "c": "IVcEuVfOIYnPyMVZroXnCFxS98/aXh1cVZpRnlAo3++Mzx1BrACNgzp0GqGg+1Q2"};
+window.XEM_TRUOC = {"s": "oz2J8nLuMcrIIw1MO+ppDA==", "i": "Sb6rOP+H7HyoBdsr", "n": 600000, "c": "z41i+U8DthdsS9xkAjA8ulGMSu02N1B4UhxSzOSvvFM51TsQESyaLM+jhw3thn8+"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
