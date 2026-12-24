@@ -806,6 +806,56 @@ input,select,textarea{font-size:max(16px,1em)}
 @supports (-webkit-touch-callout:none){input[type=datetime-local],input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%}::-webkit-date-and-time-value{text-align:left;min-height:1.4em}}
 /* Bản 71. Thanh dưới trang luôn nằm đè lên mép dưới: chừa chỗ để ô đang gõ hay câu vừa nhảy tới không bị thanh ấy che. */
 html{scroll-padding-bottom:120px}
+/* ---------- Bản 72: chiếu câu hỏi lên lớp ---------- */
+.band .go2{margin:0;background:#12303fb8;border:1.5px solid #ffffff80;color:#fff;border-radius:999px;padding:13px 22px;font-size:16px}
+.band .row:has(.go2){gap:14px;margin-top:22px}.band .row:has(.go2) .go{margin:0}
+.san{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh;margin:0;padding:0;background:var(--bg)}
+.chd{display:flex;align-items:center;gap:8px 20px;padding:10px clamp(14px,2.2vw,40px);background:var(--cover);color:#fff}
+.chd h1{flex:1 1 0;min-width:0;font-family:inherit;font-size:16px;font-weight:500;line-height:1.3;letter-spacing:0;margin:0;color:#dbe8ea;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chso{font:600 clamp(24px,2vw,34px)/1 var(--head)}.chso small{font-size:.62em;font-weight:500;color:#dbe8ea}
+.chcu{display:flex;flex-wrap:wrap;gap:8px}.chcu button{background:none;border-color:#ffffff59;color:#fff;border-radius:999px;font-size:15px;padding:8px 14px}
+.chgio{font:600 clamp(24px,2vw,36px)/1 var(--head);font-variant-numeric:tabular-nums;min-width:4.2em;border:0;border-radius:999px;background:var(--label);color:#12303f;padding:8px 18px}
+.chgio.gap1{background:var(--red);color:#fff}.chgio.dung{background:#ffffff26;color:#fff}
+.chth{display:grid;min-height:0;grid-template-columns:minmax(0,1fr);font-size:calc(clamp(20px,1.55vw + 7px,48px)*var(--co,1))}
+.san.hai .chth{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);font-size:calc(clamp(18px,1.15vw + 6px,38px)*var(--co,1))}
+.chdoc,.chq{overflow:auto;padding:clamp(16px,2vw,40px) clamp(16px,2.4vw,48px);line-height:1.6}
+.chdoc{background:var(--soft);border-right:1px solid var(--line);white-space:pre-line}.chdoc.txt,.chq .txt{font-size:inherit}.chdoc.txt{max-width:none}
+.chdoc p{white-space:normal}.chdoc p+p{margin-top:.7em}
+.chdoc mark{background:none;color:inherit}.chdoc .cho{background:var(--label);color:#12303f;border-radius:6px;padding:1px 8px;font-weight:600;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.chdoc .cho.ok{background:var(--good);color:var(--bg)}.chdoc .xong{color:var(--good);font-weight:600}
+.chdoc .chg1{background:var(--label);color:#12303f;box-shadow:0 0 0 3px var(--label);border-radius:2px}
+.chq>div{max-width:46em;margin-inline:auto}.san.hai .chq>div{max-width:none}.chq .txt{max-width:none}
+.chq .chst{font:600 1.24em/1.4 var(--head);margin-block:0}.san.hai .chq .chst{font-size:1.12em}.chst .ol{font-family:'Libre Franklin',lft,system-ui,sans-serif;font-size:.84em;font-weight:500;line-height:1.5}
+.chops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55em;margin-top:.9em}.chops.mot{grid-template-columns:minmax(0,1fr)}.san.hai .chops{grid-template-columns:minmax(0,1fr)}
+.cho1{display:flex;align-items:center;gap:.6em;text-align:left;font-size:1em;font-weight:500;line-height:1.35;padding:.5em .7em;min-height:2.6em;border-width:2px;border-radius:14px;background:var(--bg)}
+.cho1>b{flex:none;display:grid;place-items:center;width:1.75em;height:1.75em;border-radius:50%;background:var(--soft);color:var(--act);font:600 .92em/1 var(--head)}
+.cho1>span{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.cho1 small{display:block;font-size:.72em;line-height:1.4;font-weight:400;margin-top:.2em;color:inherit}.cho1 em{flex:none;font-style:normal;font-weight:500;font-size:.68em;line-height:1.2;color:inherit}
+.cho1.ok{background:var(--good);border-color:var(--good);color:var(--bg)}.cho1.ok>b{background:var(--bg);color:var(--good)}
+.cho1.no{border-color:var(--pen);color:var(--pen);cursor:default}.cho1.no>b{background:var(--pen);color:var(--bg)}.cho1.no>span>span{text-decoration:line-through;text-decoration-thickness:1.5px}
+.cho1.chmo{opacity:.62;cursor:default}
+.chda{margin-top:.8em;color:var(--good);font:600 1.3em/1.35 var(--head)}
+.chtu{display:flex;flex-wrap:wrap;gap:.45em;margin-top:.9em}.chtu span{border:2px solid var(--line);border-radius:12px;padding:.3em .7em;font-weight:500}
+.chnoi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5em 1.2em;margin-top:.9em}.chnoi span{border-bottom:1px solid var(--line);padding-block:.25em}.chnoi .ok{color:var(--good);font-weight:600}
+.chloi{margin-top:.9em;padding:.7em .95em;border-radius:14px;background:var(--soft);font-size:.82em;line-height:1.55;display:grid;gap:.5em;justify-items:start}.chloi>*{max-width:100%;margin:0}.chloi .mini{font-size:15px}
+.chmoi{margin-bottom:.7em;padding:.35em .8em;border-radius:999px;background:var(--label);color:#12303f;width:fit-content;font-size:.95em}.chmoi b{font:600 1.15em/1.3 var(--head)}
+.chtk{font-size:.74em;color:var(--dim);margin-bottom:.5em}
+.chc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px clamp(14px,2.2vw,40px);border-top:1px solid var(--line);background:var(--bg)}
+.chdoi{display:flex;flex-wrap:wrap;gap:10px;flex:1 1 auto}.chdoi>div{display:flex;align-items:stretch;border-radius:14px;overflow:hidden;color:#fff;background:var(--dc)}
+.chdoi button{border:0;border-radius:0;background:none;color:inherit;display:flex;align-items:center;gap:12px;font-size:clamp(16px,1.15vw,22px)}.chdoi b{font:600 1.7em/1 var(--head);font-variant-numeric:tabular-nums;min-width:1.1em;text-align:right}
+.chdoi .tru{font-size:15px;padding:6px 12px;border-left:1px solid #ffffff40}.chdoi .tru:disabled{opacity:.45}
+.d0{--dc:#a93420}.d1{--dc:#1b5a78}.d2{--dc:#2d6748}.d3{--dc:#7a5312}
+.chnut{display:flex;gap:10px;margin-left:auto}.chnut button{font-size:clamp(16px,1.2vw,22px);padding:12px 24px;border-radius:999px}
+.chkq h1{font-size:clamp(30px,4vw,52px)}.chkq h1+p{margin-top:-12px}
+.chhang{list-style:none;padding:0;margin:0;display:grid;gap:14px}.chhang li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:16px;align-items:center;font-size:20px}.chhang i{display:block;height:30px;border-radius:999px;background:var(--soft);overflow:hidden}.chhang i b{display:block;height:100%;border-radius:999px;background:var(--dc)}.chhang strong{font:600 34px/1 var(--head);min-width:1.4em;text-align:right}
+.chon{list-style:none;padding:0;margin:0}.chon li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:12px 0;border-top:1px solid var(--line)}.chon li:first-child{border-top:0}.chon span{flex:1 1 300px;min-width:0}
+.chten{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}.chten input[hidden]{display:none}
+@media(max-width:1100px){.chd{flex-wrap:wrap}.chd h1{flex-basis:200px}}
+@media(max-width:899px){
+.san{height:auto;min-height:100dvh}.chd h1{order:5;flex-basis:100%}.chcu{flex:1 1 100%}
+.san.hai .chth{grid-template-columns:minmax(0,1fr)}.chdoc{max-height:42vh;border-right:0;border-bottom:1px solid var(--line)}.chq{overflow:visible}
+.chc{position:sticky;bottom:0}.chnut{flex:1 1 100%}.chnut button{flex:1 1 0;padding-inline:10px}.chdoi>div{flex:1 1 140px}.chdoi button:first-child{flex:1 1 auto;justify-content:space-between}
+.chhang li{grid-template-columns:minmax(0,1fr) auto}.chhang i{grid-column:1/-1;grid-row:2;height:18px}}
+@media(max-width:560px){.chops{grid-template-columns:minmax(0,1fr)}.chdoi .tru{padding-inline:9px}.chdoi button{padding-inline:10px;gap:8px}}
 
 </style>
 <script>
@@ -861,7 +911,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "jtqSS2Wp88SL4o4Pc1Qczw==", "i": "VAyKyMWnKO9sUBO0", "n": 600000, "c": "mFg/5U2sQJSA/vTrcd8EiKQYO8M1IYxbS7PJEqY39d3b5hbIqTdHXstqj5ZYzRcP"};
+window.XEM_TRUOC = {"s": "6R9OS/JGe7ZvCAqKAgp9TQ==", "i": "UWMuwNyFCQYWe2jB", "n": 600000, "c": "IVcEuVfOIYnPyMVZroXnCFxS98/aXh1cVZpRnlAo3++Mzx1BrACNgzp0GqGg+1Q2"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
