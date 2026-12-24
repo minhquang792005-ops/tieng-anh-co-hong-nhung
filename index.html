@@ -734,6 +734,15 @@ form.busy button.main::after{content:"";position:absolute;inset:0;margin:auto;wi
 label .bgo{display:block;margin-top:6px;color:var(--pen);font-size:14px;line-height:1.45}
 /* Bài vừa giao: khung vàng mờ dần để cô nhận ra ngay */
 .item.vuagiao{border-radius:12px;outline:2px solid transparent;outline-offset:9px;animation:vuagiao 3.4s ease-out}@keyframes vuagiao{0%,55%{outline-color:#dfa64a}}@media(prefers-reduced-motion:reduce){.item.vuagiao{animation-timing-function:step-end}}
+/* ---------- Bản 62: thang điểm cả nước ---------- */
+.tnc{margin-top:14px}.tnc h3{font-size:17px;margin:8px 0 2px}.tnc p{font-size:15px;line-height:1.5;max-width:52ch}
+.thg{position:relative;display:grid;grid-template-columns:47.5fr 22.5fr 10fr 20fr;gap:2px;padding:34px 0 26px;max-width:420px}
+.thg i{height:12px;background:light-dark(#ead9bb,#1f3f55)}.thg i:first-child{border-radius:6px 0 0 6px}.thg i:nth-child(2){background:light-dark(#b9cfc9,#33647a)}.thg i:nth-child(3){background:light-dark(#5b97a0,#6fa3ab)}.thg i:nth-child(4){background:light-dark(#1b4b63,#cfe0d6);border-radius:0 6px 6px 0}
+.thg b{position:absolute;top:0;transform:translateX(-50%);background:var(--pen);color:var(--on);font:600 15px/26px var(--head);padding:0 9px;border-radius:8px;white-space:nowrap}.thg b::after{content:"";position:absolute;left:50%;top:25px;margin-left:-5px;border:5px solid transparent;border-top-color:var(--pen);border-bottom:0}
+.thg span{position:absolute;bottom:0;transform:translateX(-50%);font-size:13px;line-height:20px;color:var(--dim)}
+.who .cal .exd p{display:block;white-space:normal;margin:14px 0 0;max-width:32ch;font-size:15px;line-height:1.5;color:var(--ink)}
+.sheet>.tnc{margin-block:18px}@media(min-width:760px){.sheet>.tnc{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;align-items:center}}
+.chips>span.chip{display:inline-flex;align-items:center}
 
 </style>
 <script>
@@ -789,7 +798,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "QfkHvvc7elGH6U3FIForpQ==", "i": "dbSd5O7cP2b9Entg", "n": 600000, "c": "R235jP+ytvTnNNzp+KQgXnsjqKfjKIdRakBsU/EV/t9IxBShy6XiC9pb6xNUmTD3"};
+window.XEM_TRUOC = {"s": "wjFhR7oWdLfC8QZwsyC41Q==", "i": "qypGh+EzluKy6/Zg", "n": 600000, "c": "IplMQMeeyYsyBmvlc3G3MD1rkKxWl9kTWTA8BXUgDuemIAKqHb/LyzdFWWPe11TF"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
