@@ -685,6 +685,15 @@ button.tm:hover:where(.hov *){text-decoration-style:solid}
 @media(max-width:560px) and (max-height:740px){.gate.coapp{padding-top:66px}}
 /* Chữ đủ đậm so với nền: nút đỏ lớn và giới từ trong bảng cụm từ khi để nền tối */
 .go,.pband .go{background:linear-gradient(#c5432a,#b33520)}.go:hover:where(.hov *),.pband .go:hover:where(.hov *){background:linear-gradient(#cc482e,#b93720)}.go small{color:#fff4ee}.phr em{color:var(--pen)}
+/* ---------- Bản 54: soát lại với phông chữ thật ---------- */
+.row.end{overflow:visible}
+.tgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+@media(max-width:560px){.dkh>h2{flex:1 0 100%}
+/* Đang làm bài: tên và trạng thái, rồi thanh tiến độ, rồi một dòng số lần rời trang */
+.lv{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:start}.lvs{max-width:46vw}.lvp{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}.lvp small{margin:0}.lvo{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px}.lvo b{font-size:18px}.lvo small{font-size:15.5px}}
+/* Đã có chữ A, B, C, D thì không cần thêm ô tròn chọn, máy tính cũng như điện thoại */
+label.op input[type=radio]:not([data-mk]){position:absolute;opacity:0;width:1px;height:1px;margin:0;min-height:0}
+label.op:has(:focus-visible){outline:3px solid var(--act);outline-offset:2px}@supports not selector(:has(a)){label.op input:focus-visible+*{outline:3px solid var(--act);outline-offset:2px}}
 
 </style>
 <script>
@@ -738,7 +747,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "RU6BkPOGMtXEr/lGKBf9jA==", "i": "X/UiadmSRq3HZDN3", "n": 600000, "c": "9UCIUogxXYf/0hqf+cTv0n6rcdaxrIEPwtcKPljd01BgQ05h5kUg20vIGdoByYLp"};
+window.XEM_TRUOC = {"s": "dJ/ljarVra6s4DtXxaWc6g==", "i": "EOHnPbUJzyRIoSX/", "n": 600000, "c": "meXO8FmGB/USI2aYHOo/NYxVdGOem80jjGd6bbqThxBhPKl2Ul45D4f/7SxR5vRq"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
