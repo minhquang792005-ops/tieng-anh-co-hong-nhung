@@ -743,6 +743,16 @@ label .bgo{display:block;margin-top:6px;color:var(--pen);font-size:14px;line-hei
 .who .cal .exd p{display:block;white-space:normal;margin:14px 0 0;max-width:32ch;font-size:15px;line-height:1.5;color:var(--ink)}
 .sheet>.tnc{margin-block:18px}@media(min-width:760px){.sheet>.tnc{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;align-items:center}}
 .chips>span.chip{display:inline-flex;align-items:center}
+/* Bản 63: thẻ đề có chủ đề bài đọc, câu nhắc nhịp làm đề. */
+.exams article>p.cd{font-size:14.5px;line-height:1.45;color:var(--dim)}
+.exams article:nth-child(n){align-content:start}
+.nhip{margin:0 0 14px;font-weight:600}.nhip:empty{display:none}
+.fold.exm>summary .thu{display:none}.fold.exm[open]>summary .thu{display:inline}.fold.exm[open]>summary .mo{display:none}
+@media(max-width:560px){.exams article>p.cd{font-size:13.5px;line-height:1.4;align-self:start}.exams article:nth-child(n){grid-template-rows:auto 1fr auto}}
+@media(max-width:374px){.exams article:nth-child(n){padding:16px 14px}}
+@media(max-width:560px){.rgm,main>.thpt .ptx{display:none}.nhip{margin-bottom:12px}}
+.hqs>div>.hqd:first-child{margin-top:0}
+@media(min-width:901px){.hqs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:20px clamp(28px,5vw,80px);margin-bottom:0}}
 
 </style>
 <script>
@@ -798,7 +808,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "wjFhR7oWdLfC8QZwsyC41Q==", "i": "qypGh+EzluKy6/Zg", "n": 600000, "c": "IplMQMeeyYsyBmvlc3G3MD1rkKxWl9kTWTA8BXUgDuemIAKqHb/LyzdFWWPe11TF"};
+window.XEM_TRUOC = {"s": "/Nt0SOoVbFKZ6KxIiCFzFg==", "i": "sdaGMbEeYCCfhS49", "n": 600000, "c": "/AUHOaN6zld6P1OxCVn4VFrxDcdnvjp12iVKZaY8Quupml5Ch2Oq9Vssfd5Kt4FS"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
