@@ -560,6 +560,13 @@ dialog.bqr{text-align:center;width:min(560px,94vw)}.bqr .qr{width:min(400px,72vw
 
 .hlp .fold+.fold{border-top:1px solid var(--line)}.hlp .fold p{padding:0 34px 14px 0;max-width:74ch}.hlp{max-width:900px}
 .hlp .fold>summary{padding-block:8px}.hlp h2{margin-bottom:10px}
+/* ---------- Bản 22: gọn tay hơn trên điện thoại ---------- */
+.near{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:10px 0 12px;color:var(--dim)}.near mark{background:light-dark(#fbe3bd,#5a431d);color:var(--ink);font-weight:600;border-radius:6px;padding:1px 5px}.near u{color:var(--ink)}
+@media(min-width:1000px){.duo .near,.dp .near{display:none}}
+@media(max-width:760px){
+#nx{position:sticky;bottom:max(12px,env(safe-area-inset-bottom));width:100%;min-height:54px;z-index:2}
+.wt tr{display:grid;gap:2px;padding:14px 0}.wt tr+tr{border-top:1px solid var(--line)}.wt td:nth-child(n){display:block;width:auto;padding:0;border:0}.wt td:last-child:nth-child(3){display:none}.wt td:first-child small{display:inline;margin-left:10px}}
+@media(max-width:560px){.exams{grid-template-columns:1fr 1fr;gap:12px}.exams article:nth-child(n){grid-template-columns:minmax(0,1fr);padding:16px;gap:4px;border-radius:18px}.exams article>div>span{display:none}.exams article>button:nth-child(n){grid-column:1;grid-row:auto;width:100%;margin-top:8px}.exams article>p{font-size:15px}}
 
 </style>
 <meta name="description" content="Luyện thi tốt nghiệp THPT môn Tiếng Anh: chuyên đề, từ vựng A1 đến C1, đề thi thử và bài cô giao.">
@@ -574,7 +581,7 @@ dialog.bqr{text-align:center;width:min(560px,94vw)}.bqr .qr{width:min(400px,72vw
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-window.XEM_TRUOC = {"s": "Gmr4ipUpqbFe9w+odlWFNA==", "i": "7WFu13NNbZX/SXmz", "n": 600000, "c": "IFLZ22CthVJAeKMHqXsrecTdV3kcD8JCa+Kfe1VT8SusUl8h19m9++wbp6jjCCtH"};
+window.XEM_TRUOC = {"s": "kNHRBX2ISf1a6f84kXK16g==", "i": "3iJJVLQptQkuAoO5", "n": 600000, "c": "3I7e5MKSkpAJqiopfGI/L04nRqEFaK19VjX2oKPYRpc95PB4Wt5ODwjt1NfHRmGi"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
