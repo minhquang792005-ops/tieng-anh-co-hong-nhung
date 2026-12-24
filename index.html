@@ -663,7 +663,7 @@ div.op:has(em){display:grid;grid-template-columns:34px minmax(0,1fr);gap:3px 12p
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-window.XEM_TRUOC = {"s": "S/Mr9STEE1OjmPP+Lnuczw==", "i": "m7wj29nt3hP2t+yb", "n": 600000, "c": "EF/tW5I+IrN00NTDlEgiYY56Ws5NQseZSHU7vMswFwXTYJs2XpS2IDsBF9Zl8weD"};
+window.XEM_TRUOC = {"s": "p201G6mVNEekqr7PjMbKAg==", "i": "0wAyu2z1zFgAnrEj", "n": 600000, "c": "NZHoNbFz+WJh2j7EAByoflmtIvgbfVIcQXOl0/OC6xJjsI6XDsFYMIZr8LwdNcsl"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
@@ -754,6 +754,14 @@ const TRAIL = lv => {
 };
 // Máy cảm ứng giữ trạng thái rê chuột ở chỗ vừa chạm, làm một đáp án trông như đã chọn sẵn: chỉ bật hiệu ứng rê chuột khi có chuột thật.
 if (window.matchMedia && matchMedia('(hover: hover)').matches) document.documentElement.classList.add('hov');
+/* Máy chủ của lớp. MAY_CHU trong may-chu.js là đường dẫn cố định. Khi còn trống (cô vừa cài xong, đang dùng thử) thì lấy mã lớp
+   trong đường dẫn cô gửi (#lop=...) và nhớ trên máy này. Nối cố định rồi thì mã trong đường dẫn không còn tác dụng. #xem mở lại bản xem thử. */
+function mayChu() {
+  const cd = typeof MAY_CHU === 'string' ? MAY_CHU.trim() : null; if (cd || cd === null || /^#xem\b/.test(location.hash)) return cd || '';
+  const m = /[#&]lop=([\w-]{30,200})/.exec(location.hash); let id = m ? m[1] : '';
+  try { if (id) localStorage.setItem('btta-lop', JSON.stringify(id)); else { id = JSON.parse(localStorage.getItem('btta-lop')) || ''; if (id) history.replaceState(history.state, '', '#lop=' + id); } } catch (e) {}
+  return /^[\w-]{30,200}$/.test(id) ? 'https:' + '//script.google.com/macros/s/' + id + '/exec' : '';
+}
 /* Biểu mẫu đăng nhập: dùng chung cho trang cửa (cua.js) và ứng dụng. */
 const field = (id, label, more = '', hint = '') => `<label for="${id}">${label}<input id="${id}" ${more}>${hint ? `<small>${hint}</small>` : ''}</label>`;
 const PWN = 'type="password" autocomplete="new-password" minlength="6" maxlength="60" required';
@@ -784,14 +792,16 @@ const gateBox = (r, sent) => `<main class="gate">${SCENE()}${SNOW()}<div class="
    Chỉ có màn hình đăng nhập. Bài học, câu hỏi, từ vựng và toàn bộ ứng dụng nằm trong noi-dung.bin đã mã hóa;
    máy chủ chỉ đưa chìa khóa cho cô và cho tài khoản đã được duyệt. */
 {
-const COACH_SHORT = 'cô Hồng Nhung', URL_ = typeof MAY_CHU === 'string' ? MAY_CHU.trim() : '';
+const COACH_SHORT = 'cô Hồng Nhung', URL_ = mayChu();
 const $ = s => document.querySelector(s), app = $('#app'), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const get = k => { try { return JSON.parse(localStorage.getItem('btta-' + k)); } catch (e) { return null; } };
 const set = (k, v) => { try { v == null ? localStorage.removeItem('btta-' + k) : localStorage.setItem('btta-' + k, JSON.stringify(v)); } catch (e) {} };
 let role = URL_ ? 'hs' : 'pre', sent = '', gone = false, tt = 0;
 { const t = get('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; }
 const toast = m => { $('#toast').textContent = m; clearTimeout(tt); tt = setTimeout(() => { $('#toast').textContent = ''; }, 6000); };
-FORMS.pre = () => `<h1>Trang chưa mở</h1><p>Trang đang được chuẩn bị. Khi nào mở, cô sẽ báo để em đăng ký.</p><form id="preF" class="gap">${field('pc', 'Mã xem trước', 'autocomplete="off" autocapitalize="none" spellcheck="false" required', 'Chỉ dành cho người chuẩn bị trang.')}<button class="main">Mở xem trước</button></form>`;
+FORMS.pre = () => `<h1>Trang chưa mở</h1><p>Cô đã gửi đường dẫn của lớp thì em mở đúng đường dẫn đó nhé. Chưa có thì em đợi cô báo.</p><form id="preF" class="gap">${field('pc', 'Mã xem trước', 'autocomplete="off" autocapitalize="none" spellcheck="false" required', 'Dành cho người chuẩn bị trang. Dán đường dẫn của lớp vào đây cũng được.')}<button class="main">Mở xem trước</button></form>`;
+// Đang mở trang mà bấm một đường dẫn lớp khác thì trình duyệt chỉ đổi phần sau dấu #, phải tải lại.
+if (typeof MAY_CHU === 'string' && !MAY_CHU.trim()) addEventListener('hashchange', () => location.reload());
 const draw = () => { app.innerHTML = gateBox(role, sent); };
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
@@ -823,7 +833,7 @@ async function preview(code) {
   await open_(btoa(String.fromCharCode(...new Uint8Array(k))));
 }
 const SEND = {
-  preF: () => preview($('#pc').value),
+  preF: () => { const m = /(?:lop=|[/]s[/])([\w-]{30,200})/.exec($('#pc').value); if (!m) return preview($('#pc').value); location.hash = 'lop=' + m[1]; },
   hsF: async () => { const r = await call('enter', $('#hsU').value, $('#hsP').value); set('ses', { ...r.acc, token: r.token }); await open_(r.k); },
   newF: async () => { const user = $('#nU').value.trim().toLowerCase(); await call('join', { name: $('#nN').value, klass: $('#nK').value, user, pw: $('#nP').value }); sent = user; role = 'sent'; draw(); },
   qmF: async () => { await call('forgot', $('#qU').value); role = 'quen2'; draw(); },
