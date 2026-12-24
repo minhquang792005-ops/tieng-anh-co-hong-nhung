@@ -674,6 +674,17 @@ button.tm:hover:where(.hov *){text-decoration-style:solid}
 #tai{margin-top:14px;font-size:15px;line-height:1.55}
 .phe,.mdi,.nhr .row{display:flex;flex-wrap:wrap;gap:6px}.phe{margin-top:10px}.phe .mini,.nhr .mini{min-height:38px;height:auto;padding:7px 13px;font-weight:500;text-align:left;line-height:1.35;white-space:normal}.mdi{margin-top:8px}.mdi .mini{min-width:52px}
 .nhr{margin-top:10px;display:grid;gap:8px}.nhr small{color:var(--dim);font-size:14.5px}.q>[data-do=nhan]{margin-top:12px}
+/* ---------- Bản 53: trang mở ngay trong Zalo ---------- */
+.nhac{position:absolute;z-index:3;top:8px;left:12px;right:12px;max-width:520px;margin:0 auto;background:light-dark(#fffdf8,#10253a);color:var(--ink);border-radius:18px;box-shadow:0 8px 26px #0b1d2c38;font-size:15px;line-height:1.5}
+.nhac>summary{display:flex;align-items:center;gap:10px;min-height:46px;padding:9px 16px;font-weight:600;line-height:1.35;cursor:pointer;list-style:none;border-radius:18px}.nhac>summary::-webkit-details-marker{display:none}
+.nhac>summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 3px 0 auto;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}.nhac[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.nhac>div{display:grid;gap:12px;padding:2px 16px 18px}
+.cmo{margin:0;padding-left:22px;display:grid;gap:12px}.cmo .btn{margin-top:6px}.cmo input{margin-top:8px}
+.nghe0{margin-top:10px;display:grid;gap:8px;justify-items:start}.nghe0 p{color:var(--dim)}
+@media(max-width:900px){.gate.coapp{padding-top:clamp(108px,22vh,210px)}}
+@media(max-width:560px) and (max-height:740px){.gate.coapp{padding-top:66px}}
+/* Chữ đủ đậm so với nền: nút đỏ lớn và giới từ trong bảng cụm từ khi để nền tối */
+.go,.pband .go{background:linear-gradient(#c5432a,#b33520)}.go:hover:where(.hov *),.pband .go:hover:where(.hov *){background:linear-gradient(#cc482e,#b93720)}.go small{color:#fff4ee}.phr em{color:var(--pen)}
 
 </style>
 <script>
@@ -700,6 +711,15 @@ button.tm:hover:where(.hov *){text-decoration-style:solid}
 })();
 </script>
 <meta name="description" content="Luyện thi tốt nghiệp THPT môn Tiếng Anh: chuyên đề, từ vựng A1 đến C1, đề thi thử và bài cô giao.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tiếng Anh cô Hồng Nhung">
+<meta property="og:description" content="Mỗi ngày một chút, ngày thi vững vàng. Luyện thi tốt nghiệp THPT môn Tiếng Anh.">
+<meta property="og:image" content="https://minhquang792005-ops.github.io/tieng-anh-co-hong-nhung/bia.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tháp đồng hồ Big Ben bên sông Thames">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b4b63'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23f0cf9f'/%3E%3Cpath d='M32 20v12l8 6' fill='none' stroke='%231b4b63' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -718,7 +738,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "0pADcmvr2eksNGE/K/8qKQ==", "i": "rx59jC+4pjJ+RmMv", "n": 600000, "c": "aL3rEuj7LwtQMArl/RcDLa6q9pDCq1RKbUxAXmagXrDG7A5+5d6vXoW12IWd8fhd"};
+window.XEM_TRUOC = {"s": "RU6BkPOGMtXEr/lGKBf9jA==", "i": "X/UiadmSRq3HZDN3", "n": 600000, "c": "9UCIUogxXYf/0hqf+cTv0n6rcdaxrIEPwtcKPljd01BgQ05h5kUg20vIGdoByYLp"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
@@ -842,7 +862,30 @@ const FORMS = {
   sent: name => `<h1>Đã gửi đăng ký</h1><p>Tên đăng nhập của em là <b>${esc(name)}</b>. Cô duyệt xong thì em đăng nhập bằng tên này và mật khẩu vừa đặt.</p><button class="main" data-do="role" data-r="hs">Về trang đăng nhập</button>`,
   gv: () => `<h1>Góc cô giáo</h1><p class="dim">Duyệt học sinh, giao bài, xem điểm và tiến bộ từng em.</p><form id="loginF" class="gap">${field('pw', 'Mật khẩu của cô', 'type="password" autocomplete="current-password" required')}${SEEPW}<button class="main">Đăng nhập</button></form>`
 };
-const gateBox = (r, sent) => `<main class="gate">${SCENE()}${SNOW()}<div class="gbox"><div><p class="gname">Tiếng Anh ${COACH_SHORT}</p><p class="slo">Mỗi ngày một chút, ngày thi vững vàng</p></div>${r === 'pre' ? '' : `<div class="gtab" role="group" aria-label="Em hay cô đăng nhập">${[['hs', 'Học sinh'], ['gv', 'Cô giáo']].map(([k, n]) => `<button data-do="role" data-r="${k}" aria-pressed="${(k === 'gv') === (r === 'gv')}">${n}</button>`).join('')}</div>`}<div class="gap">${FORMS[r](sent)}</div></div></main>`;
+/* ---------- Bản 53: mở trang ngay trong Zalo, Messenger... ----------
+   Trình duyệt nằm trong các ứng dụng đó: trên Android không có giọng đọc, không in được, và lần sau phải tìm lại tin nhắn mới vào được trang. */
+function trongApp() {
+  const u = navigator.userAgent; if (typeof MAY_CHU !== 'string' || navigator.standalone) return '';
+  const t = [[/Zalo/i, 'Zalo'], [/Messenger|Orca/i, 'Messenger'], [/FBA[NV]|FB_IAB/, 'Facebook'], [/Instagram/, 'Instagram'], [/TikTok|musical_ly|Bytedance/i, 'TikTok']].find(x => x[0].test(u));
+  return t ? t[1] : /; wv[)]/.test(u) || (/iP(hone|ad|od)/.test(u) && !/Safari[/]/.test(u)) ? 'ứng dụng này' : '';
+}
+const TRINH = /iP(hone|ad|od)/.test(navigator.userAgent) ? 'Safari' : 'Chrome';
+// Chép được cả khi trình duyệt không cho dùng khay nhớ tạm kiểu mới.
+async function chep(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  const o = document.createElement('textarea'), cu = document.activeElement; let ok = false;
+  o.value = t; o.readOnly = true; o.style.cssText = 'position:fixed;top:0;left:0;width:2px;height:2px;opacity:0;font-size:16px'; (document.querySelector('dialog[open]') || document.body).append(o);
+  o.select(); o.setSelectionRange(0, t.length); try { ok = document.execCommand('copy'); } catch (e) {} o.remove(); if (cu && cu.focus) cu.focus({ preventScroll: true }); return ok;
+}
+const cachMo = () => { const a = trongApp() || 'trình duyệt này'; return `<p>${window.speechSynthesis ? '' : `Trong ${a}, máy không đọc được tiếng Anh, nên không làm được câu nghe. `}${trongApp() ? 'Lần sau phải tìm lại tin nhắn mới vào được trang.' : ''}</p><ol class="cmo"><li>Bấm nút này:<br><button type="button" class="btn" data-chep="1">Chép đường dẫn</button></li><li>Mở ${TRINH}, dán vào ô địa chỉ rồi đăng nhập ở đó.</li></ol>${/Zalo|ứng dụng này/.test(a) ? '<p class="sm">Muốn từ nay Zalo tự mở bằng trình duyệt: vào Cá nhân, Cài đặt, Quyền riêng tư, Tiện ích, Chọn cách mở link, rồi chọn “Mở bằng trình duyệt web”.</p>' : ''}`; };
+const nhacApp = () => trongApp() ? `<details class="nhac"><summary>Nên mở bằng ${TRINH} thay vì ${trongApp()}</summary><div>${cachMo()}</div></details>` : '';
+document.addEventListener('click', async e => {
+  const b = e.target.closest && e.target.closest('[data-chep]'); if (!b) return;
+  const u = location.origin + location.pathname + (/^#lop=/.test(location.hash) ? location.hash : '');
+  if (await chep(u)) { b.textContent = 'Đã chép'; setTimeout(() => { b.textContent = 'Chép đường dẫn'; }, 4000); }
+  else if (!b.nextElementSibling) { const i = document.createElement('input'); i.readOnly = true; i.value = u; i.setAttribute('aria-label', 'Đường dẫn, chạm giữ để chép'); b.after(i); i.select(); }
+});
+const gateBox = (r, sent) => `<main class="gate${trongApp() ? ' coapp' : ''}">${SCENE()}${SNOW()}${nhacApp()}<div class="gbox"><div><p class="gname">Tiếng Anh ${COACH_SHORT}</p><p class="slo">Mỗi ngày một chút, ngày thi vững vàng</p></div>${r === 'pre' ? '' : `<div class="gtab" role="group" aria-label="Em hay cô đăng nhập">${[['hs', 'Học sinh'], ['gv', 'Cô giáo']].map(([k, n]) => `<button data-do="role" data-r="${k}" aria-pressed="${(k === 'gv') === (r === 'gv')}">${n}</button>`).join('')}</div>`}<div class="gap">${FORMS[r](sent)}</div></div></main>`;
 /* ---------- Trang cửa ----------
    Chỉ có màn hình đăng nhập. Bài học, câu hỏi, từ vựng và toàn bộ ứng dụng nằm trong noi-dung.bin đã mã hóa;
    máy chủ chỉ đưa chìa khóa cho cô và cho tài khoản đã được duyệt. */
@@ -930,6 +973,6 @@ try { const n = sessionStorage.getItem('btta-note'); if (n) { sessionStorage.rem
 }
 
 </script>
-<script>if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+<script>if (navigator.serviceWorker && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>
