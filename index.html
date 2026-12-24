@@ -539,6 +539,15 @@ main .gap>.sheet:has(>.list){padding-block:10px}
 .night .scene{height:clamp(210px,36vw,490px)}
 @media(min-width:901px){.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,light-dark(#12384cb8,#06142ab8),transparent 46%)}.hero .in{z-index:1}}
 
+/* ---------- Bản 19: danh sách dài ---------- */
+.ppl.one{gap:0;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin-top:12px}.ppl.one li{background:none;box-shadow:none;border-radius:0;padding-block:12px}.ppl.one li+li{border-top:1px solid var(--line)}.ppl.one b{font-size:18px}
+.uq{max-width:420px;display:block;margin:14px 0}.uq input{border-radius:99px;padding-inline:22px;background:var(--card)}
+.flt{align-items:end;gap:14px}.flt label{flex:0 1 260px}.mid1{text-align:center;margin:16px 0 8px}
+.sheet.lst{padding-block:10px}.lst.fold>summary{min-height:56px}.lst.fold>summary h3{font-size:21px}
+.chip.g{background:light-dark(#dff0e7,#173c2c);color:light-dark(#1d6545,#8fdcb4)}.chip.r{background:light-dark(#fbe3dc,#43221f);color:light-dark(#9c2e1a,#ffab93)}.given .item p:has(.chip){margin-top:8px}
+.given .fold{margin-top:8px}
+@media(max-width:760px){.lst .item>.row{display:grid;grid-template-columns:1.300fr 1fr .8fr auto;gap:6px;width:100%}.lst .item>.row button,.lst .item>.row summary{padding-inline:8px;font-size:14px;justify-content:center;white-space:nowrap}.lst .item>.row summary{padding-inline:12px}.lst .more>div{left:auto;right:0}.lst .more>div button{justify-content:flex-start}.flt label{flex:1 1 130px}}
+
 </style>
 <meta name="description" content="Luyện thi tốt nghiệp THPT môn Tiếng Anh: chuyên đề, từ vựng A1 đến C1, đề thi thử và bài cô giao.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b4b63'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23f0cf9f'/%3E%3Cpath d='M32 20v12l8 6' fill='none' stroke='%231b4b63' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -552,7 +561,7 @@ main .gap>.sheet:has(>.list){padding-block:10px}
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-window.XEM_TRUOC = {"s": "fQZhAkILC8R4vyePdYFWlw==", "i": "6KzqtCua0cgKJuMp", "n": 600000, "c": "UphMuBpyYBsqnuDbMFA1SU7m759YZsh3zpz9uiP1maaKglIKKUEyxMP6oH4eM9Nd"};
+window.XEM_TRUOC = {"s": "c2f/f/aAAtTgMwGVawYkHw==", "i": "r7F3MnZfehlDffuO", "n": 600000, "c": "YRezjH0YDMmeHSiHZARaQUL/gq2ImAVUH3V3kSXLTz4g7cIdI40p3I/rK2sNX0i6"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
@@ -673,7 +682,7 @@ async function call(name, ...args) {
     if (o && !o.e) return o.r;
     const m = net || String(o.e).replace(/^(Error: )+/, '');
     // Gửi đăng ký mà mất mạng giữa chừng thì không tự gửi lại, tránh báo nhầm là trùng tên.
-    if (i < 3 && (/MAY_BAN/.test(m) || (net && name !== 'join'))) { await new Promise(r => setTimeout(r, 1000 * (i + 1) + Math.random() * 1000)); continue; }
+    if (i < 10 && (/MAY_BAN/.test(m) || (net && name !== 'join'))) { if (i === 1) toast('Đang đông bạn vào cùng lúc, em đợi một chút nhé.'); await new Promise(r => setTimeout(r, 600 + Math.random() * Math.min(12000, 1500 * 1.6 ** i))); continue; }
     throw new Error(/MAY_BAN/.test(m) ? 'Hệ thống đang bận, thử lại sau ít phút.' : m);
   }
 }
