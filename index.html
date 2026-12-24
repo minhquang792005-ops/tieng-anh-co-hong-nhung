@@ -732,6 +732,8 @@ form.busy button.main::after{content:"";position:absolute;inset:0;margin:auto;wi
 .chod{display:flex;align-items:center;gap:10px;font-weight:600}.chod::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pen);animation:nhip 1.6s ease-in-out infinite}
 @keyframes nhip{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.chod::before{animation:none}}
 label .bgo{display:block;margin-top:6px;color:var(--pen);font-size:14px;line-height:1.45}
+/* Bài vừa giao: khung vàng mờ dần để cô nhận ra ngay */
+.item.vuagiao{border-radius:12px;outline:2px solid transparent;outline-offset:9px;animation:vuagiao 3.4s ease-out}@keyframes vuagiao{0%,55%{outline-color:#dfa64a}}@media(prefers-reduced-motion:reduce){.item.vuagiao{animation-timing-function:step-end}}
 
 </style>
 <script>
@@ -787,7 +789,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "RaSJRN6VLqpjBnzDht5VJA==", "i": "NISMBohJk5YeJC7Y", "n": 600000, "c": "PoGBDeqF2AIJZy0dhFaNabfpOwJrybS7hBoduVKEfORsVZKabSA3Vz5u5yBxZcpZ"};
+window.XEM_TRUOC = {"s": "BO23t+f5auES4cGAGx8Llg==", "i": "IG0WxkST68EDwI4z", "n": 600000, "c": "joKnvPWP19YB2VjvgOTB9PE1GD6G9pWVKSHwQt7RtQC3UAyWwknAuRXzAPwR4zgB"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
