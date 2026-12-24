@@ -801,6 +801,9 @@ div.op{gap:3px 12px}div.op:has(em){display:flex;flex-wrap:wrap;gap:3px 12px}div.
 .chg mark{background:light-dark(#fbe3bd,#5a431d);color:var(--ink);border-radius:5px;padding:1px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media(max-width:999px){.near+.bl{display:none}}
 .rv .dci{font-size:16px}.rv .xe p{font-size:16px}.rv .xe p[lang=vi]{font-size:15px}.fb .hard{width:100%}
+/* iPhone tự phóng to cả trang khi chạm vào ô nhập có chữ dưới 16px, xong không thu lại. */
+input,select,textarea{font-size:max(16px,1em)}
+@supports (-webkit-touch-callout:none){input[type=datetime-local],input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%}::-webkit-date-and-time-value{text-align:left;min-height:1.4em}}
 
 </style>
 <script>
@@ -856,7 +859,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "0qqY1b6qKCUYj3lAPpflLQ==", "i": "A4VTbCz3SleOzhj5", "n": 600000, "c": "yDT7zbY5lWUOjbybc71RD0wZnoTxX/cZWFt0mWSzQY3oulsg6I083rs9qSiqdGSs"};
+window.XEM_TRUOC = {"s": "P+jtlUfnvAFY/zoJkbafgg==", "i": "a0cPcrcso/DLdbed", "n": 600000, "c": "VGXjlSXGZcgYoAqaLm5yH39L/VhlLoS3PljDaGZ5dcU+UCMMbOjdOs4kDCSv7Nps"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
