@@ -728,6 +728,10 @@ form.busy button.main::after{content:"";position:absolute;inset:0;margin:auto;wi
 .nhal.nhg{padding:0}.nhal.nhg+*{margin-top:0}
 .bnl{display:block;color:var(--dim)}
 .grade .big{font-size:clamp(50px,6vw,70px);padding-inline:4px}
+/* Chờ cô duyệt: chấm nhỏ nhấp nháy cho biết trang vẫn đang hỏi */
+.chod{display:flex;align-items:center;gap:10px;font-weight:600}.chod::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pen);animation:nhip 1.6s ease-in-out infinite}
+@keyframes nhip{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.chod::before{animation:none}}
+label .bgo{display:block;margin-top:6px;color:var(--pen);font-size:14px;line-height:1.45}
 
 </style>
 <script>
@@ -783,7 +787,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "G+brjdoIorqmEBXP4rgEBA==", "i": "8zLJ0jLYFBGPQ035", "n": 600000, "c": "6TRo+/XTY657LS8GNF/DiYzHJVU19sphcb5WchksGoiZS9TkIL/55iAWCjml1AuG"};
+window.XEM_TRUOC = {"s": "RaSJRN6VLqpjBnzDht5VJA==", "i": "NISMBohJk5YeJC7Y", "n": 600000, "c": "PoGBDeqF2AIJZy0dhFaNabfpOwJrybS7hBoduVKEfORsVZKabSA3Vz5u5yBxZcpZ"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
@@ -975,7 +979,15 @@ document.addEventListener('input', e => {
   if (i.id === 'nN' || i.id === 'nK') { const u = document.getElementById('nU'); if (u && !u.dataset.own) { const n = document.getElementById('nN').value.trim().split(/\s+/).slice(-2).join(''), k = klassOf(document.getElementById('nK').value); u.value = n ? asciiName(n + k).slice(0, 30) : ''; } }
 });
 document.addEventListener('focusout', e => { const i = e.target; if (/^(nU|hsU|qU)$/.test(i.id)) i.value = asciiName(i.value); else if (i.id === 'nK') i.value = klassOf(i.value); });
-function formErr(f, msg) { let m = f.querySelector('.ferr'); if (!m) { m = document.createElement('p'); m.className = 'ferr pen'; m.setAttribute('role', 'alert'); f.querySelector('button.main').before(m); } m.textContent = msg; m.scrollIntoView({ block: 'nearest' }); }
+/* Hai chuyện hay làm gõ sai mật khẩu: bộ gõ tiếng Việt đang bật (chữ bị thêm dấu mà ô mật khẩu chỉ hiện chấm tròn), và phím Caps Lock. Nhắc ngay dưới ô đang gõ. */
+const O_GO = /^(hsU|hsP|nU|nP|qU|pw|p0|p1)$/;
+function nhacGo(i, t) { let m = i.parentNode.querySelector('.bgo'); if (!t) { if (m) m.remove(); return; } if (!m) { m = document.createElement('small'); m.className = 'bgo pen'; m.setAttribute('role', 'status'); i.after(m); } if (m.textContent !== t) m.textContent = t; }
+const coDau = i => /[^ -~]/.test(i.value) ? 'Bộ gõ tiếng Việt đang bật nên chữ gõ vào bị thêm dấu. Tắt bộ gõ rồi gõ lại ô này nhé.' : '';
+document.addEventListener('input', e => { if (O_GO.test(e.target.id)) nhacGo(e.target, coDau(e.target)); });
+document.addEventListener('keyup', e => { const i = e.target; if (i.id && O_GO.test(i.id) && i.type === 'password' && e.getModifierState && !coDau(i)) nhacGo(i, e.getModifierState('CapsLock') ? 'Phím Caps Lock đang bật.' : ''); });
+function formErr(f, msg) {
+  if (/mật khẩu chưa đúng/i.test(msg) && f.querySelector('[data-sp]:not(:checked)')) msg += ' Bấm “Hiện mật khẩu” để soát lại từng chữ nhé.';
+   let m = f.querySelector('.ferr'); if (!m) { m = document.createElement('p'); m.className = 'ferr pen'; m.setAttribute('role', 'alert'); f.querySelector('button.main').before(m); } m.textContent = msg; m.scrollIntoView({ block: 'nearest' }); }
 // Nhớ tên đăng nhập trên máy này để lần sau chỉ gõ mật khẩu. Bấm Đăng xuất thì xóa, nên máy dùng chung không để lại tên ai.
 const nhoTen = u => { try { localStorage.setItem('btta-ten', JSON.stringify(asciiName(String(u)))); } catch (e) {} };
 const tenCu = () => { try { return JSON.parse(localStorage.getItem('btta-ten')) || ''; } catch (e) { return ''; } };
@@ -984,7 +996,7 @@ const FORMS = {
   quen2: () => `<h1>Đã báo cho cô</h1><p>Nếu tên đăng nhập đúng, cô sẽ thấy lời nhờ của em khi mở trang. Em gặp cô để lấy mật khẩu mới nhé.</p><button class="main" data-do="role" data-r="hs">Về trang đăng nhập</button>`,
   hs: () => `<h1>Đăng nhập</h1><form id="hsF" class="gap">${field('hsU', 'Tên đăng nhập', `autocomplete="username" autocapitalize="none" spellcheck="false" required value="${esc(tenCu())}"`)}${field('hsP', 'Mật khẩu', 'type="password" autocomplete="current-password" required')}${SEEPW}<button class="main">Vào học</button></form><p>Chưa có tài khoản? <button class="lk" data-do="role" data-r="new">Đăng ký</button></p><p><button class="lk" data-do="role" data-r="quen">Quên mật khẩu</button></p>`,
   new: () => `<h1>Đăng ký học</h1><p class="dim">Gửi xong, em đợi cô duyệt rồi mới vào học được.</p><form id="newF" class="gap">${field('nN', 'Họ và tên', 'autocomplete="name" maxlength="60" required')}${field('nK', 'Lớp', 'maxlength="20" placeholder="12A1" required')}${field('nU', 'Tên đăng nhập', 'autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9_]{3,30}" required', 'Trang gợi ý sẵn từ tên và lớp, em sửa được. Nhớ kỹ tên này để đăng nhập.')}${field('nP', 'Mật khẩu', PWN, 'Từ 6 ký tự. Đừng dùng mật khẩu của Facebook hay Gmail.')}${SEEPW}<button class="main">Gửi đăng ký</button></form><p>Đã có tài khoản? <button class="lk" data-do="role" data-r="hs">Đăng nhập</button></p>`,
-  sent: name => `<h1>Đã gửi đăng ký</h1><p>Tên đăng nhập của em là <b>${esc(name)}</b>. Cô duyệt xong thì em đăng nhập bằng tên này và mật khẩu vừa đặt.</p><button class="main" data-do="role" data-r="hs">Về trang đăng nhập</button>`,
+  sent: name => `<h1>Đã gửi đăng ký</h1><p>Tên đăng nhập của em là <b>${esc(name)}</b>. ${typeof MAY_CHU === 'string' ? 'Em cứ để trang này mở, cô duyệt xong là trang tự vào học.</p><p class="chod" role="status">Đang chờ cô duyệt</p><p class="dim sm">Lỡ đóng trang thì lần sau em đăng nhập bằng tên này và mật khẩu của em.' : 'Cô duyệt xong thì em đăng nhập bằng tên này và mật khẩu vừa đặt.'}</p><button data-do="role" data-r="hs">Về trang đăng nhập</button>`,
   gv: () => `<h1>Góc cô giáo</h1><p class="dim">Duyệt học sinh, giao bài, xem điểm và tiến bộ từng em.</p><form id="loginF" class="gap">${field('pw', 'Mật khẩu của cô', 'type="password" autocomplete="current-password" required')}${SEEPW}<button class="main">Đăng nhập</button></form>`
 };
 /* ---------- Bản 53: mở trang ngay trong Zalo, Messenger... ----------
@@ -1084,10 +1096,30 @@ async function preview(code) {
   let k; try { k = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(w.i) }, key, b64(w.c)); } catch (e) { throw new Error('Mã xem trước chưa đúng.'); }
   await open_(btoa(String.fromCharCode(...new Uint8Array(k))));
 }
+/* Em vừa đăng ký, hoặc đăng nhập khi cô chưa duyệt: cứ để trang mở, cô duyệt là vào luôn, không phải thử đi thử lại.
+   Hỏi máy chủ thưa dần từ 12 giây tới một phút một lần, tối đa một tiếng; em sang ứng dụng khác thì nghỉ. */
+let henD = 0, hoiD = null;
+const vao = async (u, r) => { nhoTen(u); veCo(''); set('ses', { ...r.acc, token: r.token }); await open_(r.k, { r }); };
+function choDuyet(u, pw) {
+  sent = asciiName(u); role = 'sent'; draw(); clearTimeout(henD); let ms = 12000, dang = false; const t0 = Date.now();
+  hoiD = async () => {
+    if (gone || role !== 'sent' || dang) return; clearTimeout(henD);
+    if (document.visibilityState !== 'hidden') {
+      dang = true;
+      try { await vao(u, await goiMay(URL_, 'enter', [u, pw], { han: 30000, voi: 1 })); return; }
+      catch (e) { if (gone || role !== 'sent') return; if (!e.mang && !/chờ cô duyệt/.test(e.message)) { role = 'hs'; draw(); toast(/chưa đúng/.test(e.message) ? 'Đăng ký này không còn trong danh sách chờ. Em hỏi cô nhé.' : e.message); return; } }
+      finally { dang = false; }
+      ms = Math.min(60000, ms * 1.25);
+    }
+    if (Date.now() - t0 < 36e5) henD = setTimeout(hoiD, ms);
+  };
+  henD = setTimeout(hoiD, ms);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'hidden' && role === 'sent' && hoiD) { clearTimeout(henD); henD = setTimeout(hoiD, 1500); } });
 const SEND = {
   preF: () => { const m = /(?:lop=|[/]s[/])([\w-]{30,200})/.exec($('#pc').value); if (!m) return preview($('#pc').value); location.hash = 'lop=' + m[1]; },
-  hsF: async () => { const u = $('#hsU').value, r = await call('enter', u, $('#hsP').value); nhoTen(u); veCo(''); set('ses', { ...r.acc, token: r.token }); await open_(r.k, { r }); },
-  newF: async () => { const user = $('#nU').value.trim().toLowerCase(); await call('join', { name: $('#nN').value, klass: $('#nK').value, user, pw: $('#nP').value }); sent = user; role = 'sent'; draw(); },
+  hsF: async () => { const u = $('#hsU').value, pw = $('#hsP').value; let r; try { r = await call('enter', u, pw); } catch (e) { if (/chờ cô duyệt/.test(e.message)) return choDuyet(u, pw); throw e; } await vao(u, r); },
+  newF: async () => { const user = $('#nU').value.trim().toLowerCase(), pw = $('#nP').value; await call('join', { name: $('#nN').value, klass: $('#nK').value, user, pw }); nhoTen(user); choDuyet(user, pw); },
   qmF: async () => { await call('forgot', $('#qU').value); role = 'quen2'; draw(); },
   loginF: async () => { const r = await call('vaogv', $('#pw').value); set('ses', null); veCo(r.t); await open_(r.k, { t: r.t, d: r.d }); }
 };
