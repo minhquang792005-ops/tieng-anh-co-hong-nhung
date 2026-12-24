@@ -789,7 +789,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "BO23t+f5auES4cGAGx8Llg==", "i": "IG0WxkST68EDwI4z", "n": 600000, "c": "joKnvPWP19YB2VjvgOTB9PE1GD6G9pWVKSHwQt7RtQC3UAyWwknAuRXzAPwR4zgB"};
+window.XEM_TRUOC = {"s": "fJ16Pi2vMfWMh1enmtS6cQ==", "i": "CLOZSAffv56L+OOz", "n": 600000, "c": "6Ajifg5CrWlFsbxGk0pp4hPq4XeT1QyG/ykeDNUFnDCH9XKlOBjlHP1d4iMKU5+1"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
@@ -984,7 +984,7 @@ document.addEventListener('focusout', e => { const i = e.target; if (/^(nU|hsU|q
 /* Hai chuyện hay làm gõ sai mật khẩu: bộ gõ tiếng Việt đang bật (chữ bị thêm dấu mà ô mật khẩu chỉ hiện chấm tròn), và phím Caps Lock. Nhắc ngay dưới ô đang gõ. */
 const O_GO = /^(hsU|hsP|nU|nP|qU|pw|p0|p1)$/;
 function nhacGo(i, t) { let m = i.parentNode.querySelector('.bgo'); if (!t) { if (m) m.remove(); return; } if (!m) { m = document.createElement('small'); m.className = 'bgo pen'; m.setAttribute('role', 'status'); i.after(m); } if (m.textContent !== t) m.textContent = t; }
-const coDau = i => /[^ -~]/.test(i.value) ? 'Bộ gõ tiếng Việt đang bật nên chữ gõ vào bị thêm dấu. Tắt bộ gõ rồi gõ lại ô này nhé.' : '';
+const coDau = i => /[^ -~]/.test(i.value) ? (document.documentElement.classList.contains('hov') ? 'Bộ gõ tiếng Việt đang bật nên chữ gõ vào bị thêm dấu. Tắt bộ gõ rồi gõ lại ô này nhé.' : 'Bàn phím tiếng Việt vừa thêm dấu vào chữ. Đổi bàn phím sang tiếng Anh rồi gõ lại ô này nhé.') : '';
 document.addEventListener('input', e => { if (O_GO.test(e.target.id)) nhacGo(e.target, coDau(e.target)); });
 document.addEventListener('keyup', e => { const i = e.target; if (i.id && O_GO.test(i.id) && i.type === 'password' && e.getModifierState && !coDau(i)) nhacGo(i, e.getModifierState('CapsLock') ? 'Phím Caps Lock đang bật.' : ''); });
 function formErr(f, msg) {
@@ -1038,6 +1038,13 @@ const toast = m => { $('#toast').textContent = m; clearTimeout(tt); tt = setTime
 FORMS.pre = () => `<h1>Trang chưa mở</h1><p>Cô đã gửi đường dẫn của lớp thì em mở đúng đường dẫn đó nhé. Chưa có thì em đợi cô báo.</p><form id="preF" class="gap">${field('pc', 'Mã xem trước', 'autocomplete="off" autocapitalize="none" spellcheck="false" required', 'Dành cho người chuẩn bị trang. Dán đường dẫn của lớp vào đây cũng được.')}<button class="main">Mở xem trước</button></form>`;
 // Đang mở trang mà bấm một đường dẫn lớp khác thì trình duyệt chỉ đổi phần sau dấu #, phải tải lại.
 if (typeof MAY_CHU === 'string' && !MAY_CHU.trim()) addEventListener('hashchange', () => location.reload());
+// Bắt tay sẵn với máy chủ của lớp ngay khi mở trang, rồi thêm lần nữa lúc em gõ mật khẩu (nối mà để không chừng mười giây thì trình duyệt bỏ), nên lần gọi đầu khỏi chờ nối.
+let noiL = 0;
+function noiSan() {
+  if (!URL_ || Date.now() - noiL < 8000) return; noiL = Date.now();
+  for (const o of [new URL(URL_).origin, ...(/script[.]google[.]com/.test(URL_) ? ['https:' + '//script.googleusercontent.com'] : [])]) { const l = document.createElement('link'); l.rel = 'preconnect'; l.href = o; l.crossOrigin = 'anonymous'; document.head.append(l); setTimeout(() => l.remove(), 9000); }
+}
+noiSan(); document.addEventListener('focusin', e => { if (!gone && e.target.matches('#hsP,#pw,#nP')) noiSan(); }); document.addEventListener('input', e => { if (!gone && e.target.matches('#hsP,#pw,#nP')) noiSan(); });
 const draw = () => { if (!window.MAY_CU) app.innerHTML = gateBox(role, sent); };
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
