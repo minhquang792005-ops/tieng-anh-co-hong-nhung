@@ -548,6 +548,16 @@ main .gap>.sheet:has(>.list){padding-block:10px}
 .given .fold{margin-top:8px}
 @media(max-width:760px){.lst .item>.row{display:grid;grid-template-columns:1.300fr 1fr .8fr auto;gap:6px;width:100%}.lst .item>.row button,.lst .item>.row summary{padding-inline:8px;font-size:14px;justify-content:center;white-space:nowrap}.lst .item>.row summary{padding-inline:12px}.lst .more>div{left:auto;right:0}.lst .more>div button{justify-content:flex-start}.flt label{flex:1 1 130px}}
 
+/* ---------- Bản 20: ngày đầu dùng thật ---------- */
+.sp{margin:-4px 0 2px}.klh{align-self:center}
+.lkc{display:grid;grid-template-columns:116px minmax(0,1fr);gap:22px;align-items:center}.lkc .qr{border-radius:12px;display:block;width:100%}.lkc .row{margin-top:14px}
+.fst ol{list-style:none;margin:10px 0 0;padding:0}.fst li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;min-height:64px}.fst li+li{border-top:1px solid var(--line)}.fst small{display:block;color:var(--dim)}
+.fst .ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}.fst .dn .ck{background:var(--act);border-color:var(--act)}.fst .ck svg{width:18px;fill:none;stroke:light-dark(#fff,#10242e);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fst .dn b{color:var(--dim);font-weight:600}
+dialog.bqr{text-align:center;width:min(560px,94vw)}.bqr .qr{width:min(400px,72vw,58vh);margin:auto;display:block;border-radius:16px}.bqu{font-size:20px;font-weight:600;overflow-wrap:anywhere}
+.held{margin-top:8px}
+@media(max-width:560px){.lkc{grid-template-columns:84px minmax(0,1fr);gap:14px}.fst li{grid-template-columns:30px minmax(0,1fr)}.fst li button{grid-column:2;justify-self:start}}
+@media print{.slips{display:grid;grid-template-columns:1fr 1fr}.slip{break-inside:avoid;border:1px dashed #777;padding:4mm 5mm;display:grid;grid-template-columns:minmax(0,1fr) 27mm;gap:1mm 4mm;font:10.5pt/1.35 Arial,sans-serif}.slip p{margin:0 0 1.5mm}.slip .sh{font-size:9pt}.slip .sn{font-size:12pt}.slip code{font:700 13pt/1.3 "Courier New",monospace;letter-spacing:.5px}.sq1{text-align:center}.sq1 .qr{width:27mm;display:block}.sq1 small{font-size:7.5pt}.slip .su{grid-column:1/-1;font-size:8pt;margin:0;overflow-wrap:anywhere}}
+
 </style>
 <meta name="description" content="Luyện thi tốt nghiệp THPT môn Tiếng Anh: chuyên đề, từ vựng A1 đến C1, đề thi thử và bài cô giao.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b4b63'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23f0cf9f'/%3E%3Cpath d='M32 20v12l8 6' fill='none' stroke='%231b4b63' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -561,7 +571,7 @@ main .gap>.sheet:has(>.list){padding-block:10px}
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-window.XEM_TRUOC = {"s": "c2f/f/aAAtTgMwGVawYkHw==", "i": "r7F3MnZfehlDffuO", "n": 600000, "c": "YRezjH0YDMmeHSiHZARaQUL/gq2ImAVUH3V3kSXLTz4g7cIdI40p3I/rK2sNX0i6"};
+window.XEM_TRUOC = {"s": "IsSNxY/F95dMJ2/wPvHgXA==", "i": "JSrdIk+ypbkj92Xh", "n": 600000, "c": "mqoWxrV+Ll+aUqTDFfUL1WFpAE7DZS8PNjiy5QDMB5YcoemAo/UK5IoXXC7glGSu"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
@@ -653,11 +663,15 @@ const TRAIL = lv => {
 /* Biểu mẫu đăng nhập: dùng chung cho trang cửa (cua.js) và ứng dụng. */
 const field = (id, label, more = '', hint = '') => `<label for="${id}">${label}<input id="${id}" ${more}>${hint ? `<small>${hint}</small>` : ''}</label>`;
 const PWN = 'type="password" autocomplete="new-password" minlength="6" maxlength="60" required';
+const SEEPW = '<label class="chk sm sp"><input type="checkbox" data-sp="1"><span>Hiện mật khẩu</span></label>';
+document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.sp) for (const i of e.target.closest('form').querySelectorAll('[type=password],[data-pwd]')) { i.dataset.pwd = 1; i.type = e.target.checked ? 'text' : 'password'; } });
 const FORMS = {
-  hs: () => `<h1>Đăng nhập</h1><form id="hsF" class="gap">${field('hsU', 'Tên đăng nhập', 'autocomplete="username" autocapitalize="none" spellcheck="false" required')}${field('hsP', 'Mật khẩu', 'type="password" autocomplete="current-password" required')}<button class="main">Vào học</button></form><p>Chưa có tài khoản? <button class="lk" data-do="role" data-r="new">Đăng ký</button></p><p class="dim sm">Quên mật khẩu thì nhờ cô đặt lại giúp.</p>`,
-  new: () => `<h1>Đăng ký học</h1><p class="dim">Gửi xong, em đợi cô duyệt rồi mới vào học được.</p><form id="newF" class="gap">${field('nN', 'Họ và tên', 'autocomplete="name" maxlength="60" required')}${field('nK', 'Lớp', 'maxlength="20" placeholder="12A1" required')}${field('nU', 'Tên đăng nhập', 'autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9_]{3,30}" required', 'Chữ không dấu, số hoặc dấu gạch dưới. Ví dụ: minhanh12a1')}${field('nP', 'Mật khẩu', PWN, 'Từ 6 ký tự. Đừng dùng mật khẩu của Facebook hay Gmail.')}<button class="main">Gửi đăng ký</button></form><p>Đã có tài khoản? <button class="lk" data-do="role" data-r="hs">Đăng nhập</button></p>`,
+  quen: () => `<h1>Quên mật khẩu</h1><p>Em điền tên đăng nhập, cô sẽ thấy tên em trong danh sách cần đặt lại. Cô đặt xong thì đưa mật khẩu mới cho em.</p><form id="qmF" class="gap">${field('qU', 'Tên đăng nhập', 'autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required')}<button class="main">Nhờ cô đặt lại</button></form><p class="dim sm">Quên cả tên đăng nhập thì em hỏi cô, cô xem được trong danh sách lớp.</p><p><button class="lk" data-do="role" data-r="hs">Về trang đăng nhập</button></p>`,
+  quen2: () => `<h1>Đã báo cho cô</h1><p>Nếu tên đăng nhập đúng, cô sẽ thấy lời nhờ của em khi mở trang. Em gặp cô để lấy mật khẩu mới nhé.</p><button class="main" data-do="role" data-r="hs">Về trang đăng nhập</button>`,
+  hs: () => `<h1>Đăng nhập</h1><form id="hsF" class="gap">${field('hsU', 'Tên đăng nhập', 'autocomplete="username" autocapitalize="none" spellcheck="false" required')}${field('hsP', 'Mật khẩu', 'type="password" autocomplete="current-password" required')}${SEEPW}<button class="main">Vào học</button></form><p>Chưa có tài khoản? <button class="lk" data-do="role" data-r="new">Đăng ký</button></p><p><button class="lk" data-do="role" data-r="quen">Quên mật khẩu</button></p>`,
+  new: () => `<h1>Đăng ký học</h1><p class="dim">Gửi xong, em đợi cô duyệt rồi mới vào học được.</p><form id="newF" class="gap">${field('nN', 'Họ và tên', 'autocomplete="name" maxlength="60" required')}${field('nK', 'Lớp', 'maxlength="20" placeholder="12A1" required')}${field('nU', 'Tên đăng nhập', 'autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9_]{3,30}" required', 'Chữ không dấu, số hoặc dấu gạch dưới. Ví dụ: minhanh12a1')}${field('nP', 'Mật khẩu', PWN, 'Từ 6 ký tự. Đừng dùng mật khẩu của Facebook hay Gmail.')}${SEEPW}<button class="main">Gửi đăng ký</button></form><p>Đã có tài khoản? <button class="lk" data-do="role" data-r="hs">Đăng nhập</button></p>`,
   sent: name => `<h1>Đã gửi đăng ký</h1><p>Tên đăng nhập của em là <b>${esc(name)}</b>. Cô duyệt xong thì em đăng nhập bằng tên này và mật khẩu vừa đặt.</p><button class="main" data-do="role" data-r="hs">Về trang đăng nhập</button>`,
-  gv: () => `<h1>Góc cô giáo</h1><p class="dim">Duyệt học sinh, giao bài, xem điểm và tiến bộ từng em.</p><form id="loginF" class="gap">${field('pw', 'Mật khẩu của cô', 'type="password" autocomplete="current-password" required')}<button class="main">Đăng nhập</button></form>`
+  gv: () => `<h1>Góc cô giáo</h1><p class="dim">Duyệt học sinh, giao bài, xem điểm và tiến bộ từng em.</p><form id="loginF" class="gap">${field('pw', 'Mật khẩu của cô', 'type="password" autocomplete="current-password" required')}${SEEPW}<button class="main">Đăng nhập</button></form>`
 };
 const gateBox = (r, sent) => `<main class="gate">${SCENE()}${SNOW()}<div class="gbox"><div><p class="gname">Tiếng Anh ${COACH_SHORT}</p><p class="slo">Mỗi ngày một chút, ngày thi vững vàng</p></div>${r === 'pre' ? '' : `<div class="gtab" role="group" aria-label="Em hay cô đăng nhập">${[['hs', 'Học sinh'], ['gv', 'Cô giáo']].map(([k, n]) => `<button data-do="role" data-r="${k}" aria-pressed="${(k === 'gv') === (r === 'gv')}">${n}</button>`).join('')}</div>`}<div class="gap">${FORMS[r](sent)}</div></div></main>`;
 /* ---------- Trang cửa ----------
@@ -706,6 +720,7 @@ const SEND = {
   preF: () => preview($('#pc').value),
   hsF: async () => { const r = await call('enter', $('#hsU').value, $('#hsP').value); set('ses', { ...r.acc, token: r.token }); await open_(r.k); },
   newF: async () => { const user = $('#nU').value.trim().toLowerCase(); await call('join', { name: $('#nN').value, klass: $('#nK').value, user, pw: $('#nP').value }); sent = user; role = 'sent'; draw(); },
+  qmF: async () => { await call('forgot', $('#qU').value); role = 'quen2'; draw(); },
   loginF: async () => { const t = await call('login', $('#pw').value), k = await call('t_key', t); set('ses', null); await open_(k, { t }); }
 };
 document.addEventListener('submit', async e => {
