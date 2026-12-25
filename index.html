@@ -906,15 +906,24 @@ dialog:has(>.pdlg){width:min(640px,calc(100vw - 24px))}.pdlg fieldset .sm{margin
 .gih>.pills:nth-child(2){grid-column:2/-1}
 dialog:has(>.giq){width:min(940px,calc(100vw - 24px));max-width:none}
 /* Màn hình camera: khung hình ở trên, kết quả phiếu vừa đọc ở dưới. */
-dialog.cam{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border-radius:0;background:#0b1a22;color:#fff;overflow:hidden}dialog.cam[open]{display:grid;grid-template-rows:minmax(0,1fr) auto auto}
+dialog.cam{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;border-radius:0;background:#0b1a22;color:#fff;overflow:hidden}dialog.cam[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.camd{display:flex;align-items:center;gap:14px;min-height:56px;padding:calc(6px + env(safe-area-inset-top,0px)) 18px 6px}.camd b{flex:1;min-width:0;font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.camd label{display:flex;align-items:center;gap:8px;margin:0;color:#c9dcdf;font-weight:500}.camd select{width:auto;max-width:150px;min-height:44px;background-color:#173442;color:#fff;border-color:#ffffff66}.camd span{color:#c9dcdf}
 .camh{position:relative;min-height:0}.camh video,.camh svg{position:absolute;inset:0;width:100%;height:100%}.camh video{object-fit:contain}
 .camh polygon{fill:none;stroke:#f0cf9f;stroke-width:5;vector-effect:non-scaling-stroke;stroke-linejoin:round}.cam[data-k=g] polygon{stroke:#59d79b}.cam[data-k=x] polygon{stroke:#ff8468}
 .camt{margin:0;padding:12px 18px 0;font-size:17px;font-weight:600;text-align:center;min-height:56px;display:grid;place-items:center}
 .camb{padding:10px 18px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:12px;width:100%;max-width:640px;margin:auto}.camb .row{align-items:center}.camn{font-weight:500;color:#c9dcdf}.camb [data-k=den]{background:transparent;border-color:#ffffff80;color:#fff}
 .camr:empty{display:none}.cam1{display:flex;align-items:center;gap:16px;background:#173442;border-left:5px solid #59d79b;border-radius:14px;padding:12px 18px}.cam1.y{border-left-color:#ffc04d}.cam1 div{flex:1;min-width:0}.cam1 b{display:block;font-size:19px}.cam1 small{color:#c9dcdf;font-size:15px}.cam1 strong{font:600 34px/1 var(--head)}
 @media(max-width:760px){.gi2{grid-template-columns:minmax(0,1fr)}.gich{order:-1}.gil .item{grid-template-columns:minmax(0,1fr) auto}.gil .item>button{grid-column:1/-1;width:100%;justify-content:center}.gih{grid-template-columns:minmax(0,1fr)}.gih small,.gih>.pills:nth-child(2){grid-column:1}.gih .pills{display:grid;grid-template-columns:repeat(4,1fr) 1.5fr}.gih .pill span{padding:11px 4px;text-align:center}.gich .row>*{flex:1 1 auto;justify-content:center}}
-@media(orientation:landscape) and (max-height:520px){dialog.cam[open]{grid-template:minmax(0,1fr) auto/minmax(0,1fr) 300px}.camh{grid-row:1/3}.camb{align-content:end;margin:0}.camt{align-content:center}}
+@media(orientation:landscape) and (max-height:520px){dialog.cam[open]{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 300px}.camh{grid-area:1/1/4/2}.camd{grid-area:1/2/2/3}.camt{grid-area:2/2/3/3;align-content:center}.camb{grid-area:3/2/4/3;align-content:end;margin:0}}
 @page phieu{size:A4;margin:12mm 13mm}@media print{.ptt{page:phieu;break-after:page;break-inside:avoid}.ptt:last-child{break-after:auto}.ptsvg{display:block;width:184mm;height:131mm}.ptc{height:8mm;position:relative}.ptc::after{content:"";position:absolute;inset:4mm -6mm auto;border-top:1px dashed #777}.gids ol{columns:2;column-gap:16mm;font-size:13pt;line-height:1.75;padding-left:12mm}.gids h2{font-size:18pt;margin:0 0 6px}}
+/* ---------- Bản 77: lớp đang chấm và những em còn thiếu phiếu ---------- */
+.gith{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap}.gith label{display:flex;align-items:center;gap:12px;margin:0}.gith select{width:auto;min-width:130px}.gith>div{flex:1 1 320px;min-width:0}.gith p{margin:0}.gith .fold{margin:0}.gicu{margin:0}
+/* Câu điền chỗ trống trên điện thoại: câu văn có chỗ trống chính là câu hỏi, chữ đậm màu như câu hỏi, khỏi thêm dòng "Gap (1)". */
+@media(max-width:999px){.near:has(+.bl){color:var(--ink);border-left-color:light-dark(#dfa24a,#c98f3c)}.drill .near+.bl{display:block;position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}}
+/* Trang Hôm nay của học sinh: câu trả lời của cô nằm trên, đề bài gấp ở dưới. */
+.hqd .fold{margin:6px 0 10px}.hqd .fold>summary{display:inline-flex;min-height:44px;padding:0 34px 0 0;justify-content:flex-start;font-weight:500}.hqd .fold pre{margin-top:4px}
+@media(min-width:901px){.go+.duec{margin:0 0 0 14px}}
+@media(max-width:760px){.lst .item>.row.gy{display:flex;flex-wrap:nowrap}.lst .item>.row.gy>button{flex:1 1 auto}}
 
 </style>
 <script>
@@ -970,7 +979,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "MauZLxICP/UF/+cZ9kr3/w==", "i": "nZihDaUNuWE7incY", "n": 600000, "c": "7Uyrcn+a3t5CgWf/zkDg+NpzSD9P6MawDNivYbe8rnO2sH4IRh8KcJI5CxSl2sHc"};
+window.XEM_TRUOC = {"s": "av3zTVPsZ0CfzgcL/WJfiw==", "i": "v+Vt+aS14igDjpwn", "n": 600000, "c": "t4YERHorAn5exIlpVtEazNvy5xxffSQesKco2OyUobqkGumej7VMI0ebso+bYsSq"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
