@@ -1036,16 +1036,19 @@ button,summary,.pill,.pill input,.chk{-webkit-tap-highlight-color:transparent}su
 /* Hộp tạo tài khoản: nút luôn ở đáy hộp, dán danh sách dài cũng khỏi phải kéo xuống tìm. */
 .bkf>.row.end{position:sticky;bottom:-22px;margin:0 -22px -22px;padding:14px 22px 18px;background:var(--bg);box-shadow:0 -14px 18px -14px light-dark(#12303f40,#000)}
 @media(max-width:760px){.band .row:has(.go2){gap:10px}.band .go2{padding:12px 18px}.grade .kl{display:none}.grade:has(.kl)>div:first-child{border:0}}
-/* Bản 85: hạng của em ở trang chính, bảng xếp hạng ở góc cô. */
-.hge{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px clamp(20px,3vw,40px);align-items:start;padding:clamp(20px,2.4vw,30px);border-radius:22px;background:var(--card);box-shadow:var(--sh)}
-.hge>div:only-child{grid-column:1/-1}.hge h2{font-size:24px;margin:0}.hge p{margin:6px 0}.hge small{color:var(--dim);font-size:15px}
-.hge .hgs{margin:0;min-width:96px;display:grid;justify-items:center;padding-right:clamp(16px,2.4vw,32px);border-right:1px solid var(--line)}.hgs span{color:var(--dim)}.hgs b{font:600 56px/1 var(--head)}
+/* Bản 86: kết quả tháng của em ở trang chính, bảng xếp hạng ở góc cô. */
+.hge{display:grid;gap:10px;align-items:start;justify-items:start;padding:clamp(20px,2.4vw,30px);border-radius:22px;background:var(--card);box-shadow:var(--sh)}
+.hge h2{font-size:24px;margin:0}.hge p{margin:0}.hge .khen{font-weight:600}
+.hgx>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font-weight:600;cursor:pointer;list-style:none}.hgx>summary::-webkit-details-marker{display:none}
+.hgs{display:grid;gap:8px;padding-top:14px}.hgs>p:first-child b{font:600 44px/1 var(--head);margin-inline:4px}
 .hge .fold ul,main>.fold ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
 .hgb{width:100%;border-collapse:collapse}.hgb th,.hgb td{padding:6px 10px;text-align:right;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.hgb thead th{border:0;color:var(--dim);font-size:15px;font-weight:500}.hgb th:nth-child(2){text-align:left;width:100%}.hgb td:first-child{text-align:center;font:600 22px/1 var(--head)}
+.hgb small{display:block;margin:-8px 0 8px;color:var(--dim);font-size:14px;font-weight:400}
 .hgb button,.hgc button{border:0;background:none;box-shadow:none;padding:8px 0;text-align:left;min-height:44px;font-weight:600}
 .hgc{list-style:none;margin:8px 0 0;padding:0}.hgc li{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid var(--line)}.hgc span{color:var(--dim);font-size:15px;text-align:right}
+.hgl{display:grid}.hgl label{display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}.hgl input{width:22px;height:22px;flex:none;margin:0}.hgl b,.hgl small{display:block}.hgl b{font-size:17px;color:var(--ink)}.hgl small{color:var(--dim);font-size:15px;font-weight:400}
 .hgb+h2{margin-top:32px}@media(min-width:561px){.hgb thead th{white-space:nowrap}}
-@media(max-width:560px){.hgb th,.hgb td{padding-inline:5px}.hgb thead th{font-size:14px;line-height:1.25}.hge .hgs{min-width:72px;padding-right:16px}.hgs b{font-size:46px}.hge h2{font-size:20px}}
+@media(max-width:560px){.hgb th,.hgb td{padding-inline:5px}.hgb thead th{font-size:14px;line-height:1.25}.hge h2{font-size:20px}}
 
 </style>
 <script>
@@ -1101,7 +1104,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "5JP3VZFPgMjp/8nfE/9XEw==", "i": "8pZAooAIulabDKeB", "n": 600000, "c": "5oOQjcZoES6kTRWkkoCG+cCri6THxUWmAjGWBfscWtjuzGCxjm5l8qlQwP7sbMzg"};
+window.XEM_TRUOC = {"s": "X8jnExgtUriO7WlA22gjHg==", "i": "2uVVG9MZz4cMS5ch", "n": 600000, "c": "sZGzD8XXwBI5iAFohi9gO1LM+Y0m+45PW9W7ISpocqAw+XabiNRLMJxc0ZbkM6jw"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
