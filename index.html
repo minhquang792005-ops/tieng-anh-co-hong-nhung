@@ -1029,6 +1029,13 @@ button,summary,.pill,.pill input,.chk{-webkit-tap-highlight-color:transparent}su
 
 /* Trang kết quả: một dòng dưới tên bài. */
 .dgb { margin: 6px 0 0; }
+/* Bản 84: thanh dưới của trang làm bài nằm gọn một hàng trên điện thoại khi bài không có đoạn văn. */
+@media(max-width:560px){.bar .in:not(:has(.pasb)):has(#prog){flex-wrap:nowrap}.bar .in:not(:has(.pasb))>#prog{flex:1 1 0;min-width:0}.bar .in:not(:has(.pasb))>#time{flex:none}.bar .in:not(:has(.pasb))>#time:empty{display:none}}
+/* Đầu trang Bài giao: nút chính một hàng, hai nút phụ một hàng, không đè lên tủ sách. */
+.band .row:has(.go2){display:grid;grid-template-columns:auto auto;justify-content:start}.band .row:has(.go2) .go{grid-column:1/-1;justify-self:start}
+/* Hộp tạo tài khoản: nút luôn ở đáy hộp, dán danh sách dài cũng khỏi phải kéo xuống tìm. */
+.bkf>.row.end{position:sticky;bottom:-22px;margin:0 -22px -22px;padding:14px 22px 18px;background:var(--bg);box-shadow:0 -14px 18px -14px light-dark(#12303f40,#000)}
+@media(max-width:760px){.band .row:has(.go2){gap:10px}.band .go2{padding:12px 18px}.grade .kl{display:none}.grade:has(.kl)>div:first-child{border:0}}
 
 </style>
 <script>
@@ -1084,7 +1091,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "LD4JUMqcJxTHKv7Kv3MO+g==", "i": "4o/a1cya12L3fws3", "n": 600000, "c": "L19T6gfpLhrt0jy/TUd2X9sptPrIzS5DYZsyVjiZ1XhpcWDiTWYu2gZ2AI4aFjGm"};
+window.XEM_TRUOC = {"s": "mOk5zYOuaR7Gt3WCpRfXVg==", "i": "NSgLl8xI136/D1jt", "n": 600000, "c": "0EnOl48zXqH8BoYiIIBb4ZTYOlSJ01kNoJqcCFW3uhODCQlJjxGPbK8rsMFcSoSr"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
@@ -1273,7 +1280,7 @@ document.addEventListener('input', e => {
   const i = e.target; if (i.setCustomValidity) i.setCustomValidity('');
   const f = i.closest && i.closest('form'), m = f && f.querySelector('.ferr'); if (m) m.remove();
   if (i.id === 'nU') i.dataset.own = i.value ? '1' : '';
-  if (i.id === 'nN' || i.id === 'nK') { const u = document.getElementById('nU'); if (u && !u.dataset.own) { const n = document.getElementById('nN').value.trim().split(/\s+/).slice(-2).join(''), k = klassOf(document.getElementById('nK').value); u.value = n ? asciiName(n + k).slice(0, 30) : ''; } }
+  if (i.id === 'nN' || i.id === 'nK') { const u = document.getElementById('nU'); if (u && !u.dataset.own) { const n = document.getElementById('nN').value.trim().split(/\s+/).slice(-2).join(''), k0 = asciiName(klassOf(document.getElementById('nK').value)), k = k0.length > 6 ? (/1[0-2]/.exec(k0) || [''])[0] : k0; u.value = n ? asciiName(n + k).slice(0, 30) : ''; } }
 });
 document.addEventListener('focusout', e => { const i = e.target; if (/^(nU|hsU|qU)$/.test(i.id)) i.value = asciiName(i.value); else if (i.id === 'nK') i.value = klassOf(i.value); });
 /* Hai chuyện hay làm gõ sai mật khẩu: bộ gõ tiếng Việt đang bật (chữ bị thêm dấu mà ô mật khẩu chỉ hiện chấm tròn), và phím Caps Lock. Nhắc ngay dưới ô đang gõ. */
