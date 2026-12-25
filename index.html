@@ -969,6 +969,29 @@ dialog.cam{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none
 .bk tbody th button{max-width:98px}
 @media(min-width:761px){.nop td:first-child,.nop .n,.nop .nb .mini{white-space:nowrap}.bk tbody th button{max-width:none}}
 @media(min-width:761px) and (max-width:1000px){.rs .tw summary{grid-template-columns:minmax(0,1fr) 48px;gap:8px 12px}.rs .tw .track{grid-column:1/-1;grid-row:2}}
+/* Bản 82 */
+.cal .xa{font-size:17px;white-space:normal}.cal .xa b,.who .cal .xa b{font:600 24px/1.2 var(--head);font-size:24px}
+.tth ul{margin:0}
+.wk .khac{margin-top:14px}.wk .lk{padding-inline:0;margin:0}
+/* Danh sách học sinh */
+.ppl.hs li{grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 140px auto;gap:4px 24px}.ppl.hs small{margin:0;font-size:15px;white-space:nowrap}.ppl.hs p{color:var(--dim);font-size:16px}.ppl.hs .chip{font:600 14px/1.300 'Libre Franklin',lft,'Segoe UI',system-ui,sans-serif;vertical-align:2px}
+@media(max-width:760px){
+.ppl.hs li{position:relative;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:13px 40px 13px 18px}.ppl.hs li>p{grid-area:2/1/3/-1;font-size:15px}.ppl.hs li>.ten{grid-area:1/1}.ppl.hs li>small{grid-area:1/2}
+.ppl.hs .mini{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:0;color:var(--dim)}
+.ppl.hs .mini::before{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;margin-top:-5px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.ppl.hs .mini:active:not(:disabled){transform:none;background:none}
+}
+@media(max-width:760px){.ppl.hs li:has(.mini:active){background:var(--soft)}}
+/* Câu học sinh hỏi */
+.hqt article .hq{padding-bottom:0}.hq pre .pa{display:inline-block;margin-right:20px}textarea.tra{min-height:0;resize:none}
+/* Đang làm bài */
+.nums.lvnum{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+/* Hộp giao bài nhanh */
+.pills.de24{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}.pills.de24 .pill span{padding-inline:4px;text-align:center;font-variant-numeric:tabular-nums}
+.qkg{border:1px solid var(--line);border-radius:18px}.qkg>summary{padding:10px 40px 10px 18px;min-height:56px}.qkg>summary::after{right:20px}.qkg>summary b,.qkg>summary small{display:block}.qkg>summary small{font-weight:400;color:var(--dim);font-size:15px}.qkg>.gap{padding:4px 18px 18px}
+@media(max-width:560px){.pills.hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pills.hai .pill{display:grid}.pills.hai .pill span{padding:8px 12px;min-height:46px;display:grid;place-items:center;text-align:center;text-wrap:balance;line-height:1.25;border-radius:16px}}
+/* Nút nào cũng đã tự đổi dáng khi chạm, nên bỏ ô màu trình duyệt phủ lên. */
+button,summary,.pill,.pill input,.chk{-webkit-tap-highlight-color:transparent}summary:active{opacity:.75}
 
 </style>
 <script>
@@ -1024,7 +1047,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "3Q0pdkbPDtKAscybBwjF1w==", "i": "j8ak9H9S6PgwZwoK", "n": 600000, "c": "laqmZfj6lhbdiKCpiVtiAvz9lguMlHdtaCVoPw7Bp1MS64GCLnI7zabQ9T6u0666"};
+window.XEM_TRUOC = {"s": "IEvBsCkseZDFPngRUUPkqg==", "i": "jF5g9/CFugqhGRzQ", "n": 600000, "c": "9FriW/Rok3MkNdKCcZZNxPCdTRnuRPqasXgERO00/Kw7InCzmPXAWl5doyP973s9"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
