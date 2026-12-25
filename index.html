@@ -992,6 +992,43 @@ dialog.cam{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none
 @media(max-width:560px){.pills.hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pills.hai .pill{display:grid}.pills.hai .pill span{padding:8px 12px;min-height:46px;display:grid;place-items:center;text-align:center;text-wrap:balance;line-height:1.25;border-radius:16px}}
 /* Nút nào cũng đã tự đổi dáng khi chạm, nên bỏ ô màu trình duyệt phủ lên. */
 button,summary,.pill,.pill input,.chk{-webkit-tap-highlight-color:transparent}summary:active{opacity:.75}
+/* Bản 83: hàng gọn, mỗi bài một hàng. Trên điện thoại chạm vào đâu trong hàng cũng được. */
+.hgon{list-style:none;margin:0;padding:0}
+.hgon li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 56px auto;gap:2px 24px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.hgon .ten{font-weight:600;font-size:17px;line-height:1.35}
+.hgon small{font-size:15px;color:var(--dim);line-height:1.45}.hgon small .chip{margin-left:6px}
+.hgon .pen{text-align:right;font-size:22px;font-weight:600}
+.hgon .mini{white-space:nowrap}
+.hgx>summary{border-top:1px solid var(--line);width:100%}
+.mthg{margin:18px 0 6px;font:600 16px/1.3 'Libre Franklin',lft,'Segoe UI',system-ui,sans-serif;color:var(--dim)}
+.hetl>h3{font-size:21px;margin:8px 0 10px}.hetl h3 small,.lopt small,.lkh h3 small{font:400 16px/1.3 'Libre Franklin',lft,'Segoe UI',system-ui,sans-serif;color:var(--dim);margin-left:6px}
+.offs>.hgon:first-of-type,.hetl>h3+.hgon>li:first-child{border-top:0}
+@media(max-width:760px){
+.hgon li{position:relative;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 24px 12px 0;min-height:56px}
+.hgon .ten{grid-area:1/1}.hgon small{grid-area:2/1/3/-1}.hgon .pen{grid-area:1/2}
+.hgon .mini{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:0;color:var(--dim)}
+.hgon .mini::before{content:"";position:absolute;right:4px;top:50%;width:8px;height:8px;margin-top:-5px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.hgon .mini:active:not(:disabled){transform:none;background:none}
+}
+@media(max-width:760px){.hgon li:has(.mini:active){background:var(--soft)}}
+.ldm{display:flex;gap:12px;align-items:end}.ldm label{flex:0 1 230px;min-width:130px}@media(max-width:760px){.ldm{width:100%}.ldm label{flex:1 1 0;min-width:0}}
+/* Trang học sinh */
+.given .hgon{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:4px 20px}.given .hgon li:first-child{border-top:0}
+.given .hgx{margin-top:0}.given .hgx>summary{border-top:0}.gcu>p{margin:0 0 10px}
+.lmlai{margin:12px 0 0}
+/* Học sinh, tổng quan */
+.te{white-space:nowrap}
+.lopt{margin:26px 0 0;font-size:21px}.lkh{margin-top:26px}.lkh .card{margin-top:12px}.lkh .card p{margin:8px 0 0}
+.dtn{margin:0;line-height:1.7}.dtn .lk,.lkh .lk,.nhe>.fold .lk{min-height:0;padding:0;font-weight:500}.dtx>summary{min-height:38px;display:inline-flex}
+@media(max-width:760px){.sq li>.sqn{grid-column:1/-1;grid-row:2}}
+/* Sang năm học mới */
+@media(max-width:760px){.nmc .grow{flex:1 0 100%}.nmc button{flex:1 1 auto}}
+.nmds{display:grid}.nmr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.nmr p{margin:0}.nmr b{font-size:18px;margin-right:8px}.nmr small{color:var(--dim);font-size:15px;white-space:nowrap}
+.nmx{padding:14px 18px}.nmx p{margin:0}.nmx ul{margin:6px 0 0;padding-left:20px}
+@media(max-width:560px){.nmr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.nmr p{grid-column:1/-1}.nmr select:last-child{grid-column:1/-1}}
+
+/* Trang kết quả: một dòng dưới tên bài. */
+.dgb { margin: 6px 0 0; }
 
 </style>
 <script>
@@ -1047,7 +1084,7 @@ if (!window.MAY_MOI || !window.HTMLDialogElement || !window.Promise || !window.c
 }
 </script>
 <script>
-window.XEM_TRUOC = {"s": "IEvBsCkseZDFPngRUUPkqg==", "i": "jF5g9/CFugqhGRzQ", "n": 600000, "c": "9FriW/Rok3MkNdKCcZZNxPCdTRnuRPqasXgERO00/Kw7InCzmPXAWl5doyP973s9"};
+window.XEM_TRUOC = {"s": "LD4JUMqcJxTHKv7Kv3MO+g==", "i": "4o/a1cya12L3fws3", "n": 600000, "c": "L19T6gfpLhrt0jy/TUd2X9sptPrIzS5DYZsyVjiZ1XhpcWDiTWYu2gZ2AI4aFjGm"};
 {
 const COACH_SHORT = "cô Hồng Nhung", esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 /* Tranh vẽ bằng mã theo lối áp phích du lịch Anh: ít màu, nét cong, ánh sáng ngược, có hơi sương.
