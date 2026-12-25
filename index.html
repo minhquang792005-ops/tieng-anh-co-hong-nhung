@@ -1345,7 +1345,9 @@ const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
 async function call(name, ...args) { let dung; return goiMay(URL_, name, args, { han: 75000, dung: f => { dung = f; }, bao: (k, n) => baoMang(k, n, dung) }); }
 /* Nội dung (đã mã hóa) tải sẵn từ lúc em còn đang gõ mật khẩu, nên bấm Vào học là mở được luôn cả khi mạng yếu.
-   Đang tải mà rớt mạng thì tải tiếp từ chỗ đứt, không phải làm lại từ đầu. */
+   Đang tải mà rớt mạng thì tải tiếp từ chỗ đứt, không phải làm lại từ đầu.
+   GitHub hay nén tệp trên đường gửi: lúc đó content-length là số byte ĐÃ NÉN, lớn hơn số byte thật em nhận được,
+   nên không được lấy nó để kết luận là tải thiếu. Tải đủ hay chưa thì chữ ký trong tệp mã hóa mới là chỗ nói đúng. */
 const nen = 'DecompressionStream' in window, TEP = nen ? 'noi-dung-nen.bin' : 'noi-dung.bin';
 let tai = null, phan = 0, cho = false, dut = '';
 const tien = () => {
@@ -1354,40 +1356,58 @@ const tien = () => {
   o.textContent = dut || (phan < 1 ? `Đang tải bài học, xong ${Math.round(phan * 100)}%. Lần đầu mới lâu thế này, các lần sau mở nhanh hơn.` : 'Đang mở...');
 };
 const hoac = (p, ms) => { let h; return Promise.race([p, new Promise((_, no) => { h = setTimeout(() => no(new Error('treo')), ms); })]).finally(() => clearTimeout(h)); };
+const kho = f => { if (window.caches) caches.open('trang-v1').then(f).catch(() => {}); };
+let cat = null, moi = false;
 const lay = () => tai = tai || (async () => {
-  let l = [], i = 0, n = 0, tag = '', noi = false;
+  // n: số byte để tính phần trăm; du: số byte thật của tệp, chỉ có khi biết chắc; xa: chỗ xa nhất đã tải tới.
+  let l = [], i = 0, n = 0, du = 0, tag = '', noi = false, xa = 0;
   for (let hong = 0; ;) {
-    const bo = new AbortController(), dau = i;
+    const bo = new AbortController();
     try {
-      const r = await hoac(fetch(TEP, { signal: bo.signal, ...(i ? { headers: { Range: `bytes=${i}-`, ...(tag ? { 'If-Range': tag } : {}) } } : {}) }), 15000);
+      const r = await hoac(fetch(TEP, { signal: bo.signal, ...(moi ? { cache: 'reload' } : {}), ...(i ? { headers: { Range: `bytes=${i}-`, ...(/^"/.test(tag) ? { 'If-Range': tag } : {}) } } : {}) }), 15000);
+      const h = x => r.headers.get(x) || '', ma = h('etag'), tong = +h('content-range').split('/')[1] || 0, goc = x => x.replace('W/', '');
+      // Xin tiếp mà máy chủ bảo hết tệp rồi: đã có đủ.
+      if (r.status === 416 && tong === i) break;
       if (r.status === 416) { l = []; i = 0; throw 0; }
       if (!r.ok) throw 0;
       // Máy chủ gửi lại từ đầu (có bản mới, hoặc không cho tải tiếp) thì bỏ phần cũ.
-      if (r.status !== 206) { l = []; i = 0; n = +r.headers.get('content-length') || 0; tag = r.headers.get('etag') || ''; } else noi = true;
-      if (/^W\//.test(tag)) tag = '';
+      if (r.status !== 206) { l = []; i = 0; n = +h('content-length') || 0; du = h('content-encoding') ? 0 : n; tag = ma; }
+      else if (ma && tag && goc(ma) !== goc(tag)) { l = []; i = 0; tag = ''; throw 0; }
+      else { noi = true; if (tong) n = du = tong; }
       if (!r.body) { l = [new Uint8Array(await r.arrayBuffer())]; i = l[0].length; break; }
       const doc = r.body.getReader();
-      for (;;) { const x = await hoac(doc.read(), 12000); if (x.done) break; l.push(x.value); i += x.value.length; dut = ''; if (n) phan = Math.min(.99, i / n); tien(); }
-      if (n && i < n) throw 0;
+      while (!du || i < du) { const x = await hoac(doc.read(), 12000); if (x.done) break; l.push(x.value); i += x.value.length; dut = ''; if (n) phan = Math.min(.99, i / n); tien(); }
+      if (i < du) throw 0;
       break;
     } catch (e) {
       bo.abort(); if (gone) throw e;
-      hong = i > dau ? 1 : hong + 1; if (hong > 6 && navigator.onLine !== false || hong > 60) throw e;
+      // Tải được xa hơn lần trước thì còn hi vọng, cứ đi tiếp; quanh quẩn một chỗ thì thử vài lần rồi báo cho em biết.
+      if (i > xa) { xa = i; hong = 1; } else hong++;
+      if (hong > 6 && navigator.onLine !== false || hong > 60) throw e;
       dut = navigator.onLine === false ? NOI_MANG.mat : `Mạng rớt giữa chừng, đang tải tiếp${phan ? ` từ ${Math.round(phan * 100)}%` : ''}.`; tien();
       await new Promise(x => { const h = setTimeout(x, navigator.onLine === false ? 5000 : Math.min(8000, 500 * 1.8 ** hong)); addEventListener('online', () => { clearTimeout(h); setTimeout(x, 200); }, { once: true }); });
     }
   }
   const d = new Uint8Array(i); i = 0; for (const x of l) { d.set(x, i); i += x.length; } phan = 1; dut = ''; tien();
-  // Tệp ghép từ nhiều lần tải thì trang tự cất, lần sau khỏi tải lại.
-  if ((noi || !(navigator.serviceWorker && navigator.serviceWorker.controller)) && window.caches) caches.open('trang-v1').then(c => c.put(TEP, new Response(d, { headers: { 'content-type': 'application/octet-stream', 'content-length': d.length } }))).catch(() => {});
+  // Tệp ghép từ nhiều lần tải thì trang tự cất (sau khi mở được), lần sau khỏi tải lại.
+  cat = noi || !(navigator.serviceWorker && navigator.serviceWorker.controller) ? () => kho(c => c.put(TEP, new Response(d, { headers: { 'content-type': 'application/octet-stream', 'content-length': d.length } }))) : null;
   return d;
 })().catch(() => { tai = null; phan = 0; dut = ''; throw new Error(navigator.onLine === false ? 'Máy đang mất mạng nên chưa tải được bài học. Bật Wi-Fi hoặc 4G rồi bấm lại nhé.' : 'Mạng yếu quá nên chưa tải được bài học. Thử đổi giữa Wi-Fi và 4G rồi bấm lại nhé.'); });
 async function open_(k, more) {
   // Mở trong chớp mắt thì không cần báo, chờ quá nửa giây mới hiện dòng tiến độ.
   const h = setTimeout(() => { cho = true; tien(); }, 500);
-  let d; try { d = await lay(); } finally { clearTimeout(h); cho = false; const o = $('#tai'); if (o) o.remove(); }
-  const key = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
-  let t; try { t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, key, d.slice(12)); } catch (e) { const x = new Error('Chìa khóa trên máy chủ không khớp với trang. Em báo cô giúp nhé.'); x.key = 1; throw x; }
+  let t; try {
+    const key = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
+    for (let lan = 0; !t; lan++) {
+      const d = await lay();
+      try { t = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, key, d.slice(12)); if (cat) cat(); }
+      catch (e) {
+        // Tệp hỏng (ghép nhầm hai bản, tải thiếu) cũng không mở được: tải lại trọn vẹn một lần rồi mới kết luận là sai chìa khóa.
+        tai = null; phan = 0; moi = true; kho(c => c.delete(TEP));
+        if (lan) { const x = new Error('Chìa khóa trên máy chủ không khớp với trang. Em báo cô giúp nhé.'); x.key = 1; throw x; }
+      }
+    }
+  } finally { clearTimeout(h); cho = false; const o = $('#tai'); if (o) o.remove(); }
   if (nen) t = await new Response(new Blob([t]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   gone = true; set('k', k); window.MO = more || {};
   const s = document.createElement('script'); s.textContent = new TextDecoder().decode(t); document.body.append(s);
